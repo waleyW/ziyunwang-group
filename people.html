@@ -118,7 +118,7 @@ function profile(i) {
   document.title = `${p.name} · T-Cat’s Journey`;
   $("#view").innerHTML = `
     <article class="page profile">
-      <div>${p.slug === "ziyun-wang" ? `<div class="avatar3d" id="avatar3d"><img class="poster" src="assets/avatars/ziyun-wang-3d.png?v=1127" alt="A cartoon Ziyun Wang"><canvas aria-label="3D cartoon of Ziyun Wang. Drag to turn it."></canvas></div>` : ""}
+      <div>${p.slug === "ziyun-wang" ? `<div class="avatar3d" id="avatar3d"><img class="poster" src="assets/avatars/ziyun-wang-3d.png?v=1129" alt="A cartoon Ziyun Wang"><canvas aria-label="3D cartoon of Ziyun Wang. Drag to turn it."></canvas></div>` : ""}
       <figure class="polaroid" style="margin:0"><img src="assets/team/${p.slug}.jpg" alt="${esc(p.name)}"><figcaption>${esc(p.name)}</figcaption></figure></div>
       <div>
         <div class="cap">${esc(ROLE[p.role] || p.role)}</div>
@@ -188,7 +188,7 @@ window.mountAvatar = () => {
   scene.add(new THREE.HemisphereLight(0xfff3da, 0xc8b08a, 1.6));
   const sun = new THREE.DirectionalLight(0xfff0d6, 2.2); sun.position.set(-3, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.normalBias = .02; scene.add(sun);
   let mixer = null, fig = null, t = 0; const clock = new THREE.Clock();
-  load(["assets/ziyun-3d.glb?v=1127", "assets/ziyun-3d.glb.wasm"], g => {
+  load(["assets/ziyun-3d.glb?v=1129", "assets/ziyun-3d.glb.wasm"], g => {
     g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; if (o.material.map) { o.material.alphaTest = .5; o.material.transparent = false; } } });
     scene.add(g.scene); mixer = new THREE.AnimationMixer(g.scene);
     if (!REDUCE) g.animations.forEach(c => mixer.clipAction(c).play());
