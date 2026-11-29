@@ -85,7 +85,13 @@ section.block { padding-block: 56px 20px; }
 .after { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 
 /* people */
-.crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px 8px; }
+.crew { display: flex; flex-wrap: wrap; gap: 22px 40px; }
+.crew .grp { min-width: 0; }
+.crew h3 { margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: .66rem; letter-spacing: .14em; }
+.crew h3 a { display: inline; padding: 0; color: inherit; text-decoration: none; transition: none; } .crew h3 a:hover { transform: none; background: none; } .crew h3 a:hover { color: var(--ink); }
+.crew h3 span { color: var(--muted); margin-left: 4px; }
+.crew .row { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.crew .row a { width: 112px; }
 .crew a { text-decoration: none; display: grid; justify-items: center; text-align: center; gap: 0; padding: 6px 2px; border-radius: 10px; transition: transform .45s var(--bounce), background .3s; }
 .crew a:hover { transform: translateY(-6px); background: rgba(251,246,233,.8); }
 .crew img { width: 100%; max-width: 120px; aspect-ratio: 1; }
@@ -182,7 +188,7 @@ section.block { padding-block: 56px 20px; }
   <section class="wrap block" id="people" aria-labelledby="people-title">
     <div class="sec-h"><div class="cap">The people</div><h2 id="people-title">Who lives on the planet</h2><p>Tap someone to visit their page.</p></div>
     <div class="crew" id="crew"></div>
-    <div class="after"><span></span><a class="sbtn" href="people.html">Everyone’s pages →</a></div>
+    <div class="after"><span></span><a class="sbtn" href="people.html#visitors">Visitors and alumni →</a></div>
   </section>
 
   <section class="wrap" id="join" aria-labelledby="join-title">
@@ -351,7 +357,9 @@ const Galaxy = (() => {
 let PEOPLE = [];
 loadPeople().then(pp => {
   PEOPLE = pp; wireMenus(pp);
-  $("#crew").innerHTML = pp.map(p => `<a href="people.html#${p.slug}"${p.role === "Principal investigator" ? ' class="pi"' : ""}><img loading="lazy" src="assets/avatars/${p.slug}.png?v=1127" alt=""><b>${esc(p.name)}</b><span>${esc(roleOne(p.role))}</span></a>`).join("");
+  const card = p => `<a href="people.html#${p.slug}"${p.role === "Principal investigator" ? ' class="pi"' : ""}><img loading="lazy" src="assets/avatars/${p.slug}.png?v=1127" alt=""><b>${esc(p.name)}</b></a>`;
+  const groups = [["Group leader", "Principal investigator", "pi"], ["Postdoctoral fellows", "Postdoctoral fellows", "postdocs"], ["PhD students", "PhD students", "phd"], ["Master’s students", "Master's students", "masters"]];
+  $("#crew").innerHTML = groups.map(([title, role, id]) => { const ps = pp.filter(p => p.role === role); return ps.length ? `<div class="grp"><h3 class="cap"><a href="people.html#${id}">${title}</a> <span>${ps.length}</span></h3><div class="row">${ps.map(card).join("")}</div></div>` : ""; }).join("");
   fixHome();
 });
 
