@@ -6,10 +6,10 @@ const AI_RE = /machine.learn|neural.net|graph.neural|deep.learn|\bGPT\b|\bLLM|la
 const SHORT_J = { "Journal of the American Chemical Society": "J. Am. Chem. Soc.", "Angewandte Chemie International Edition": "Angew. Chem. Int. Ed." };
 
 // Three fields. Machine learning is found from the title; Experiment only for DOIs listed as "exp" in data/categories.json;
-// everything else (including our co-first and co-second author collaborations) is DFT computation. Hue order validated for CVD.
+// everything else (including our co-first and co-second author collaborations) is DFT calculation. Hue order validated for CVD.
 const TOPICS = [
   { key: "ml", name: "Machine learning", color: "#D9773F", blurb: "Graph neural networks, generative models and language-model agents that learn chemistry from data." },
-  { key: "dft", name: "DFT computation", color: "#3E8EE8", blurb: "First-principles calculations of surfaces, reaction paths and transition states." },
+  { key: "dft", name: "DFT calculation", color: "#3E8EE8", blurb: "First-principles calculations of surfaces, reaction paths and transition states." },
   { key: "exp", name: "Experiment", color: "#2FA57E", blurb: "Our own electrochemistry and plasma experiments." }
 ];
 // Secondary tag only: what the paper is about. Hand-checked per DOI in data/tags.json (tools/tag_papers.py); these rules only cover papers newer than that file.

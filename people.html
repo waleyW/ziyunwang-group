@@ -71,7 +71,11 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; text-wrap
 .all { padding-block: 34px 50px; }
 .all h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); }
 .all p { color: var(--muted); margin: 6px 0 24px; }
-.all h2.sub { font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin-top: 48px; scroll-margin-top: 80px; }
+.all h2.sub { font-size: clamp(1.5rem, 3.6vw, 2rem); margin: 36px 0 14px; scroll-margin-top: 80px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: -8px 0 8px; }
+.jump a { text-decoration: none; font: 600 .95rem var(--display); padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(251,246,233,.88); }
+.jump a:hover { border-color: var(--ink); }
+.jump b { font: .7rem var(--mono); color: var(--muted); margin-left: 4px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 18px; }
 .grid a { text-decoration: none; transition: transform .45s var(--bounce); display: block; }
 .grid a:hover { transform: rotate(0deg) translateY(-6px) scale(1.04) !important; }
@@ -86,9 +90,11 @@ footer { color: var(--muted); font-size: .82rem; padding-block: 20px 40px; borde
 <header class="top"><div class="wrap">
   <a class="me" href="play.html"><img src="assets/shield.png" alt=""><b>T-Cat’s Journey</b></a>
   <nav aria-label="Site">
-    <details class="menu"><summary>Fields</summary><div class="drop"><a href="field.html#ml">Machine learning</a><a href="field.html#dft">DFT computation</a><a href="field.html#exp">Experiment</a><a href="field.html#all">All papers</a></div></details>
-    <details class="menu"><summary>People</summary><div class="drop" id="peopleMenu"></div></details>
     <a href="play.html">Home</a>
+    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
+    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
+    <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
+    <a href="play.html#join">Contact</a>
   </nav>
 </div></header>
 <div class="wrap">
@@ -135,18 +141,24 @@ function profile(i) {
   scrollTo({ top: 0 });
 }
 function everyone(at) {
-  document.title = "People of T-Cat’s Journey";
+  document.title = "Our team · T-Cat’s Journey";
   const tile = (p, i) => `<a href="#${p.slug}" style="transform:rotate(${(((i * 37) % 7) - 3) * .7}deg)"><figure class="polaroid" style="margin:0"><img loading="lazy" src="assets/team/${p.slug}.jpg" alt=""><figcaption>${esc(p.name)}</figcaption><span class="rl">${esc(ROLE[p.role] || p.role)}</span></figure></a>`;
   const part = (id, title, note, ps) => ps.length ? `<h2 class="sub" id="${id}">${title}</h2><p>${note}</p><div class="grid">${ps.map(tile).join("")}</div>` : "";
-  $("#view").innerHTML = `<section class="all"><div class="cap">The people on the journey</div><h1>Everyone on the planet</h1><p>Pick someone to visit their page.</p>
-    <div class="grid">${PEOPLE.filter(onPlanet).map(tile).join("")}</div>
-    ${part("visitors", "Visitors", "Researchers spending time with the group now.", PEOPLE.filter(p => p.role === "Visitors"))}
-    ${part("alumni", "Alumni", "Former members and visitors, and where the journey took them.", PEOPLE.filter(p => p.role === "Alumni"))}</section>`;
+  const GROUPS = [["pi", "Group leader", ["Principal investigator"]], ["postdocs", "Postdoctoral fellows", ["Postdoctoral fellows"]],
+    ["phd", "PhD students", ["PhD students"]], ["masters", "Master’s students", ["Master's students"]],
+    ["visitors", "Visitors", ["Visitors"], "Researchers spending time with the group now."],
+    ["alumni", "Alumni", ["Alumni"], "Former members and visitors, and where the journey took them."]]
+    .map(([id, title, roles, note]) => ({ id, title, note, ps: PEOPLE.filter(p => roles.includes(p.role)) })).filter(g => g.ps.length);
+  const members = PEOPLE.filter(onPlanet).length;
+  $("#view").innerHTML = `<section class="all"><div class="cap">Theoretical Catalysis Group</div><h1>Our team</h1>
+    <p>${members} people in the group now, plus visitors and alumni. Pick anyone to visit their page.</p>
+    <nav class="jump" aria-label="Jump to">${GROUPS.map(g => `<a href="#${g.id}">${g.title} <b>${g.ps.length}</b></a>`).join("")}</nav>
+    ${GROUPS.map(g => `<h2 class="sub" id="${g.id}">${g.title}</h2>${g.note ? `<p>${g.note}</p>` : ""}<div class="grid">${g.ps.map(tile).join("")}</div>`).join("")}</section>`;
   if (at) document.getElementById(at)?.scrollIntoView(); else scrollTo({ top: 0 });
 }
 function route() {
   const h = location.hash.slice(1), i = PEOPLE.findIndex(p => p.slug === h);
-  i >= 0 ? profile(i) : everyone(["visitors", "alumni"].includes(h) ? h : "");
+  i >= 0 ? profile(i) : everyone(["pi", "postdocs", "phd", "masters", "visitors", "alumni"].includes(h) ? h : "");
 }
 addEventListener("hashchange", route);
 Promise.all([

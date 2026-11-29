@@ -344,7 +344,7 @@ footer .logo img { height: 46px; width: auto; max-width: 100%; display: block; o
       <div class="tools" style="margin-top:28px">
         <button class="chip" data-f="all" aria-pressed="true">All<span class="n" id="n-all"></span></button>
         <button class="chip" data-f="ai" aria-pressed="false">Machine learning<span class="n" id="n-ai"></span></button>
-        <button class="chip" data-f="dft" aria-pressed="false">DFT computation<span class="n" id="n-dft"></span></button>
+        <button class="chip" data-f="dft" aria-pressed="false">DFT calculation<span class="n" id="n-dft"></span></button>
         <button class="chip" data-f="exp" aria-pressed="false">Experiment<span class="n" id="n-exp"></span></button>
         <button class="chip" data-f="top" aria-pressed="false">Nature &amp; Science family<span class="n" id="n-top"></span></button>
         <button class="chip" data-f="cited" aria-pressed="false">Most cited</button>
@@ -416,10 +416,10 @@ const TOP_RE = /^(Nature|Science)\b|^Joule$|^Chem$/;
 const FLAGSHIP_RE = /^(Nature|Science)\b|^Joule$|^Chem$|Journal of the American Chemical Society|Angewandte Chemie International Edition|^Advanced Materials$/;
 const SHORT_J = { "Journal of the American Chemical Society": "J. Am. Chem. Soc.", "Angewandte Chemie International Edition": "Angew. Chem. Int. Ed.", "Proceedings of the National Academy of Sciences": "PNAS" };
 // Three fields. Machine learning is found from the title; Experiment only for DOIs listed as "exp" in data/categories.json;
-// everything else (including our co-first and co-second author collaborations) is DFT computation. Hue order validated for CVD.
+// everything else (including our co-first and co-second author collaborations) is DFT calculation. Hue order validated for CVD.
 const TOPICS = [
   { key: "ml", name: "Machine learning", color: "#D9773F" },
-  { key: "dft", name: "DFT computation", color: "#3E8EE8" },
+  { key: "dft", name: "DFT calculation", color: "#3E8EE8" },
   { key: "exp", name: "Experiment", color: "#2FA57E" }
 ];
 // Secondary tag only: the reaction a paper studies.

@@ -115,9 +115,11 @@ section.block { padding-block: 56px 20px; }
 <header class="top"><div class="wrap">
   <a class="me" href="#home"><img src="assets/shield.png" alt=""><b>T-Cat’s Journey</b></a>
   <nav aria-label="Site">
-    <details class="menu"><summary>Fields</summary><div class="drop"><a href="field.html#ml">Machine learning</a><a href="field.html#dft">DFT computation</a><a href="field.html#exp">Experiment</a><a href="field.html#all">All papers</a></div></details>
-    <details class="menu"><summary>People</summary><div class="drop" id="peopleMenu"></div></details>
-    <a href="#papers">Papers</a>
+    <a href="play.html">Home</a>
+    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
+    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
+    <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
+    <a href="play.html#join">Contact</a>
   </nav>
 </div></header>
 
@@ -141,7 +143,7 @@ section.block { padding-block: 56px 20px; }
       <nav class="quick" aria-label="Quick links">
         <span class="cap">Or go straight to</span>
         <a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a>
-        <a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT computation</a>
+        <a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a>
         <a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a>
         <a href="people.html"><i style="background:#2b3550"></i>People</a>
       </nav>
@@ -403,7 +405,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wrap = document.getElementById("system"), cv = document.getElementById("sys"), who = document.getElementById("who"), labelBox = document.getElementById("labels");
-const FIELDS = [{ key: "ml", name: "Machine learning", color: "#D9773F" }, { key: "dft", name: "DFT computation", color: "#3E8EE8" }, { key: "exp", name: "Experiment", color: "#2FA57E" }];
+const FIELDS = [{ key: "ml", name: "Machine learning", color: "#D9773F" }, { key: "dft", name: "DFT calculation", color: "#3E8EE8" }, { key: "exp", name: "Experiment", color: "#2FA57E" }];
 const ROLE = { "Principal investigator": "Principal investigator", "Postdoctoral fellows": "Postdoctoral fellow", "PhD students": "PhD student", "Master's students": "Master’s student" };
 const slugOf = n => n.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 const goto = href => { location.href = href; };
