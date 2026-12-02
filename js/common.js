@@ -28,7 +28,7 @@ let OVERRIDE = {};
 const reactionOf = p => { const d = (p.doi || "").toLowerCase(); return d in TAGS ? TAGS[d] : (REACTIONS.find(r => r.re.test(p.t)) || {}).name || ""; };
 const topicOf = p => { const k = OVERRIDE[(p.doi || "").toLowerCase()], i = k ? TOPICS.findIndex(t => t.key === k) : -1; if (i >= 0) return i; return AI_RE.test(p.t) ? 0 : 1; };
 const isAI = p => topicOf(p) === 0;
-const ROLE_ONE = { "Postdoctoral fellows": "Postdoctoral fellow", "PhD students": "PhD student", "Master's students": "Master’s student", "Visitors": "Visiting researcher", "Alumni": "Alumni" };
+const ROLE_ONE = { "Postdoctoral fellows": "Postdoctoral fellow", "PhD students": "PhD student", "Master's students": "Master’s student", "Visitors": "Visiting researcher", "Graduates": "Graduate", "Alumni": "Alumni" };
 const roleOne = r => ROLE_ONE[r] || r;
 
 const $ = s => document.querySelector(s);
@@ -72,8 +72,8 @@ function loadPapers(onData) {
   cats.then(fetchLive).then(d => { got = true; onData(d); }).catch(() => {});
 }
 // visitors and alumni have pages but no seat (or cartoon) on the planet
-const onPlanet = p => p.role !== "Visitors" && p.role !== "Alumni";
-const loadPeople = () => fetch("data/people.json").then(r => r.json()).then(d => d.people.filter(onPlanet)).catch(() => []);
+const onPlanet = p => p.role !== "Visitors" && p.role !== "Alumni" && p.role !== "Graduates";
+const loadPeople = () => fetch("data/people.json?v=1202c").then(r => r.json()).then(d => d.people.filter(onPlanet)).catch(() => []);
 
 /* ---------- tiny 3D kit for canvas drawings ---------- */
 function project(x, y, z, c) {

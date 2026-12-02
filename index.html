@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1202">
+<link rel="stylesheet" href="css/site.css?v=1202b">
 <style>
 /* Home: the group's planet with three research planets in orbit, then every paper as a galaxy, then the people. Simple; details live on other pages. */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--paper); }
@@ -151,6 +151,10 @@ section.block { padding-block: 56px 20px; }
 .finale p { margin: 0; color: var(--muted); max-width: 56ch; }
 .letter { position: relative; grid-template-columns: minmax(0, 1fr); }
 .letter .cap { margin-bottom: 6px; }
+.letter .ps { font: italic 500 1.12rem var(--display); color: var(--ink); margin-top: 6px; }
+.lmoon { position: absolute; top: 14px; left: 18px; width: 54px; height: 54px; }
+.coin { position: absolute; bottom: 16px; right: 26px; width: 42px; height: 42px; transform: rotate(-12deg); }
+@media (max-width: 560px) { .lmoon { width: 38px; height: 38px; top: 8px; left: 8px; } .coin { width: 30px; height: 30px; right: 12px; bottom: 10px; } }
 .stamp { position: absolute; top: 18px; right: 22px; width: 74px; padding: 7px 6px 5px; background: #fffdf6; border: 2px dashed rgba(195,154,76,.7); transform: rotate(5deg); display: grid; justify-items: center; gap: 2px; box-shadow: 0 6px 12px -8px rgba(43,53,80,.4); }
 .stamp img { width: 44px; height: 44px; }
 .stamp span { font: .48rem var(--mono); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
@@ -175,7 +179,7 @@ section.block { padding-block: 56px 20px; }
   <nav aria-label="Site">
     <a href="play.html">Home</a>
     <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
-    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
+    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#graduates">Graduated</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
     <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
     <a href="play.html#join">Contact</a>
   </nav>
@@ -260,6 +264,9 @@ section.block { padding-block: 56px 20px; }
       <p>We are a small group on a small planet. We like people who keep asking why, who follow a question further than it needs to go, and who would rather understand a catalyst than simply make it work.</p>
       <p>If there is an idea you can’t stop thinking about, write to us. Whatever your background, whatever stage you are at, there is a seat for you in our circle.</p>
       <div class="addr"><span id="email">ziyun.wang@auckland.ac.nz</span><button class="sbtn" id="copyEmail" type="button">Copy email</button></div>
+      <p class="ps">P.S. Sixpences are easy to find. Come and look for the moon with us.</p>
+      <svg class="lmoon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="20" fill="#f3d58a"/><circle cx="39" cy="23" r="18" fill="#fbf6e9"/><path d="M50,8 l1.2,3 3,1.2 -3,1.2 -1.2,3 -1.2,-3 -3,-1.2 3,-1.2z" fill="#d9b25e"/></svg>
+      <svg class="coin" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#d4d2cb" stroke="#8f8c84" stroke-width="1.6"/><circle cx="22" cy="22" r="14" fill="none" stroke="#9e9b93" stroke-dasharray="1.5 2.5"/><text x="22" y="26.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="14" fill="#5f5c55">6d</text></svg>
     </div>
   </section>
 </main>

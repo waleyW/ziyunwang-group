@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1202">
+<link rel="stylesheet" href="css/site.css?v=1202b">
 <style>
 /* Same storybook as T-Cat's Journey: parchment, ink, gold. One person per page, chosen by #slug. Single light theme by design. */
 :root {
@@ -92,7 +92,7 @@ footer { color: var(--muted); font-size: .82rem; padding-block: 20px 40px; borde
   <nav aria-label="Site">
     <a href="play.html">Home</a>
     <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
-    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
+    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#graduates">Graduated</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
     <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
     <a href="play.html#join">Contact</a>
   </nav>
@@ -104,7 +104,8 @@ footer { color: var(--muted); font-size: .82rem; padding-block: 20px 40px; borde
 </div>
 <script src="js/common.js"></script>
 <script>
-const ROLE = { "Principal investigator": "Principal investigator", "Postdoctoral fellows": "Postdoctoral fellow", "PhD students": "PhD student", "Master's students": "Master’s student", "Visitors": "Visiting researcher", "Alumni": "Alumni" };
+const ROLE = { "Principal investigator": "Principal investigator", "Postdoctoral fellows": "Postdoctoral fellow", "PhD students": "PhD student", "Master's students": "Master’s student", "Visitors": "Visiting researcher", "Graduates": "Graduate", "Alumni": "Alumni" };
+const roleOf = p => p.role === "Graduates" && p.degree ? `${p.degree === "PhD" ? "PhD" : "Master’s"} graduate` : (ROLE[p.role] || p.role);
 const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
 let PEOPLE = [], PUBS = [];
 
@@ -122,13 +123,13 @@ function profile(i) {
       <div>${p.slug === "ziyun-wang" ? `<div class="avatar3d" id="avatar3d"><img class="poster" src="assets/avatars/ziyun-wang-3d.png?v=1129b" alt="A cartoon Ziyun Wang"><canvas aria-label="3D cartoon of Ziyun Wang. Drag to turn it."></canvas></div>` : ""}
       <figure class="polaroid" style="margin:0"><img src="assets/team/${p.slug}.jpg" alt="${esc(p.name)}"><figcaption>${esc(p.name)}</figcaption></figure></div>
       <div>
-        <div class="cap">${esc(ROLE[p.role] || p.role)}</div>
+        <div class="cap">${esc(roleOf(p))}</div>
         <h1>${esc(p.name)}</h1>
         ${p.focus ? `<p class="focus">${esc(p.focus)}</p>` : `<p class="focus">Theoretical Catalysis Group</p>`}
         ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : `<p class="bio empty">A longer introduction is on its way.</p>`}
         ${p.email ? `<div class="contact"><span class="addr" id="addr">${esc(p.email)}</span><button class="sbtn" id="copy" type="button">Copy email</button></div>` : ""}
         ${p.links?.length ? `<div class="links">${p.links.map(l => l.url.startsWith("mailto:") ? `<a class="sbtn" href="${esc(l.url)}">${esc(l.label)}</a>` : `<a class="sbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
-        ${sel.length ? `<section class="papers"><h2>Selected publications</h2><ol>${sel.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol><p class="allp"><a href="field.html#all">All ${PUBS.length} papers →</a></p></section>` : ""}
+        ${sel.length || papers.length ? `<div class="orbit" aria-hidden="true"></div>` : ""}${sel.length ? `<section class="papers"><h2>Selected publications</h2><ol>${sel.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol><p class="allp"><a href="field.html#all">All ${PUBS.length} papers →</a></p></section>` : ""}
         ${papers.length && !sel.length ? `<section class="papers"><h2>Recent papers with the group</h2><ol>${papers.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol></section>` : ""}
         ${p.source ? `<p class="source">Introduction adapted from the <a href="${esc(p.source)}" target="_blank" rel="noopener">group website</a>.</p>` : ""}
       </div>
@@ -143,27 +144,28 @@ function profile(i) {
 }
 function everyone(at) {
   document.title = "Our team · T-Cat’s Journey";
-  const tile = (p, i) => `<a href="#${p.slug}" style="transform:rotate(${(((i * 37) % 7) - 3) * .7}deg)"><figure class="polaroid" style="margin:0"><img loading="lazy" src="assets/team/${p.slug}.jpg" alt=""><figcaption>${esc(p.name)}</figcaption><span class="rl">${esc(ROLE[p.role] || p.role)}</span></figure></a>`;
+  const tile = (p, i) => `<a href="#${p.slug}" style="transform:rotate(${(((i * 37) % 7) - 3) * .7}deg)"><figure class="polaroid" style="margin:0"><img loading="lazy" src="assets/team/${p.slug}.jpg" alt=""><figcaption>${esc(p.name)}</figcaption><span class="rl">${esc(roleOf(p))}</span></figure></a>`;
   const part = (id, title, note, ps) => ps.length ? `<h2 class="sub" id="${id}">${title}</h2><p>${note}</p><div class="grid">${ps.map(tile).join("")}</div>` : "";
   const GROUPS = [["pi", "Group leader", ["Principal investigator"]], ["postdocs", "Postdoctoral fellows", ["Postdoctoral fellows"]],
     ["phd", "PhD students", ["PhD students"]], ["masters", "Master’s students", ["Master's students"]],
     ["visitors", "Visitors", ["Visitors"], "Researchers spending time with the group now."],
+    ["graduates", "Graduated", ["Graduates"], "Students who finished their degree with us and set off for their next planet."],
     ["alumni", "Alumni", ["Alumni"], "Former members and visitors, and where the journey took them."]]
-    .map(([id, title, roles, note]) => ({ id, title, note, ps: PEOPLE.filter(p => roles.includes(p.role)) })).filter(g => g.ps.length);
+    .map(([id, title, roles, note]) => ({ id, title, note, ps: PEOPLE.filter(p => roles.includes(p.role)).sort((a, b) => (a.degree === "PhD" ? 0 : 1) - (b.degree === "PhD" ? 0 : 1)) })).filter(g => g.ps.length);
   const members = PEOPLE.filter(onPlanet).length;
   $("#view").innerHTML = `<section class="all"><div class="cap">Theoretical Catalysis Group</div><h1>Our team</h1>
-    <p>${members} people in the group now, plus visitors and alumni. Pick anyone to visit their page.</p>
+    <p>${members} people in the group now, plus visitors, graduates and alumni. Pick anyone to visit their page.</p>
     <nav class="jump" aria-label="Jump to">${GROUPS.map(g => `<a href="#${g.id}">${g.title} <b>${g.ps.length}</b></a>`).join("")}</nav>
     ${GROUPS.map(g => `<h2 class="sub" id="${g.id}">${g.title}</h2>${g.note ? `<p>${g.note}</p>` : ""}<div class="grid">${g.ps.map(tile).join("")}</div>`).join("")}</section>`;
   if (at) document.getElementById(at)?.scrollIntoView(); else scrollTo({ top: 0 });
 }
 function route() {
   const h = location.hash.slice(1), i = PEOPLE.findIndex(p => p.slug === h);
-  i >= 0 ? profile(i) : everyone(["pi", "postdocs", "phd", "masters", "visitors", "alumni"].includes(h) ? h : "");
+  i >= 0 ? profile(i) : everyone(["pi", "postdocs", "phd", "masters", "visitors", "graduates", "alumni"].includes(h) ? h : "");
 }
 addEventListener("hashchange", route);
 Promise.all([
-  fetch("data/people.json").then(r => r.json()),
+  fetch("data/people.json?v=1202c").then(r => r.json()),
   fetch("data/publications.json").then(r => r.json()).catch(() => ({ pubs: [] }))
 ]).then(([pp, pubs]) => { PEOPLE = pp.people; PUBS = pubs.pubs || []; wireMenus(PEOPLE); route(); })
   .catch(() => { $("#view").innerHTML = `<p class="empty" style="padding:40px 0">The people list could not be loaded. Reload to try again.</p>`; });

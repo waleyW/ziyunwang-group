@@ -334,20 +334,22 @@
   {
    "name": "Yan Liu",
    "slug": "yan-liu",
-   "role": "Alumni",
+   "role": "Graduates",
    "email": "",
    "bio": "Yan Liu earned her Master of Chemistry from the University of Auckland with First-Class Honors. She is currently dedicated to understanding and designing catalysts for various electrochemical reactions using Density Functional Theory(DFT) simulations. Her research involves performing DFT calculations of heterogeneous catalytic reactions, focusing on screening and designing catalysts, including metals, oxides, and two-dimensional materials. The research comprehensively covers reaction mechanisms, catalytic activity, structure-activity relationships, and activity regulation. By combining experimental results with DFT calculations, Yan systematically explores critical electrochemical reactions (e.g., HER, OER, ORR, CO₂RR, NO₃RR, and HMFOR). Yan joined the Dr. Wang's group in February 2023. Congratulations her Ph.D. journey to National University of Singapore.",
    "source": "https://ziyunwang.auckland.ac.nz/teams/alumni/yan-liu/",
-   "links": []
+   "links": [],
+   "degree": "Master's"
   },
   {
    "name": "Junyao Wu",
    "slug": "junyao-wu",
-   "role": "Alumni",
+   "role": "Graduates",
    "email": "",
    "bio": "Junyao Wu earned her M.S. and B.S. in Environmental Science and Engineering from China University of Geosciences, Beijing. She is currently pursuing her Ph.D. at the University of Auckland, where she is co-supervised by Prof. Wei Gao (FRSNZ, FEngNZ, ONZOM) and Dr. Ziyun Wang. Her research focuses on developing computational catalysis for environmental materials design and water treatment technologies, such as PFAS removal. She joined Dr. Wang's group in May 2022.",
    "source": "https://ziyunwang.auckland.ac.nz/teams/alumni/junyao-wu/",
-   "links": []
+   "links": [],
+   "degree": "PhD"
   },
   {
    "name": "Jiajian Guan",
@@ -433,11 +435,12 @@
   {
    "name": "Kunpeng Gao",
    "slug": "kunpeng-gao",
-   "role": "Alumni",
+   "role": "Graduates",
    "email": "",
    "bio": "Kunpeng Gao earned his Master of Science in Chemistry from the University of Auckland, and Bachelor's degree in Chemistry from Northeast Forestry University. He joined the research group in 2025, and his research currently focuses on advancing the performance and stability of aqueous zinc-ion batteries.",
    "source": "https://ziyunwang.auckland.ac.nz/teams/master-students/kunpeng-gao/",
-   "links": []
+   "links": [],
+   "degree": "Master's"
   }
  ]
 }

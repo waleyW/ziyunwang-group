@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1202">
+<link rel="stylesheet" href="css/site.css?v=1202b">
 <style>
 /* A field page, in the order the Open Catalyst pages use: try it, what it is, how it works, its limits, the papers. */
 .banner { border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 50% 30%, #fffaf0, #efe3c7); }
@@ -22,7 +22,7 @@
 .caption { margin: 4px 0 0; padding-bottom: 14px; color: var(--muted); font-size: .92rem; max-width: 92ch; }
 .caption b { color: var(--ink); font-weight: 600; }
 .head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: center; padding-block: 34px 6px; }
-.head img { width: 120px; height: auto; }
+.head img { width: 120px; height: auto; padding: 8px; border: 1.5px dashed var(--line); border-radius: 50%; animation: drift 6s ease-in-out infinite; }
 .head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; }
 .head .tag { font: italic 500 1.35rem var(--display); color: var(--muted); margin-top: 4px; }
 @media (max-width: 600px) { .head { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; } .head img { width: 80px; } }
@@ -57,6 +57,7 @@
 .pubs { list-style: none; margin: 10px 0 0; padding: 0; }
 .pub { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 6px; border-top: 1px solid var(--line); }
 .pub .when { font: .74rem var(--mono); color: var(--muted); padding-top: 3px; }
+.pub .when::before { content: "✧"; color: var(--gold); margin-right: 5px; }
 .pub a { font-weight: 600; text-decoration: none; }
 .pub a:hover { color: var(--navy); text-decoration: underline; }
 .pub .au { color: var(--muted); font-size: .85rem; margin-top: 2px; }
@@ -67,10 +68,13 @@
 .cites { font: .74rem var(--mono); color: var(--muted); white-space: nowrap; padding-top: 3px; }
 @media (max-width: 620px) { .pub { grid-template-columns: minmax(0, 1fr); } }
 .more { display: flex; gap: 14px; align-items: center; margin: 16px 0 40px; }
-.others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-block: 20px 50px; border-top: 1px solid var(--line); }
+.others { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-block: 20px 50px; border-top: 1px solid var(--line); }
 .others a { text-decoration: none; display: grid; justify-items: center; gap: 2px; text-align: center; transition: transform .45s var(--bounce); }
 .others a:hover { transform: translateY(-6px); }
-.others img { width: min(130px, 100%); }
+.others img { width: min(130px, 100%); animation: drift 6s ease-in-out infinite; }
+.others a:nth-child(2) img { animation-delay: -2s; } .others a:nth-child(3) img { animation-delay: -4s; }
+.others::before { content: ""; position: absolute; left: 8%; right: 8%; top: 42%; border-top: 1.5px dashed var(--line); z-index: -1; }
+@media (prefers-reduced-motion: reduce) { .head img, .others img { animation: none; } }
 .others b { font: 600 1.15rem var(--display); }
 .others a.on { opacity: .4; pointer-events: none; }
 </style>
@@ -81,7 +85,7 @@
   <nav aria-label="Site">
     <a href="play.html">Home</a>
     <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
-    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
+    <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#graduates">Graduated</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
     <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
     <a href="play.html#join">Contact</a>
   </nav>
