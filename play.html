@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=1202">
 <style>
 /* Home: the group's planet with three research planets in orbit, then every paper as a galaxy, then the people. Simple; details live on other pages. */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--paper); }
@@ -27,6 +27,12 @@ section.block { padding-block: 56px 20px; }
 .ledger b { font: 600 1.45rem/1 var(--display); font-variant-numeric: tabular-nums; }
 .ledger span { font: .6rem var(--mono); color: var(--muted); letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
 .system { position: absolute; inset: 0; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sky .tw { animation: tw 4s ease-in-out infinite; animation-delay: var(--t); transform-box: fill-box; transform-origin: center; opacity: .75; }
+@keyframes tw { 50% { opacity: .25; transform: scale(.7); } }
+.shoot { position: absolute; top: 9%; right: 12%; width: 120px; height: 1.5px; background: linear-gradient(90deg, rgba(217,178,94,0), #d9b25e); border-radius: 2px; transform: rotate(-24deg); opacity: 0; pointer-events: none; animation: shoot 15s 4s ease-in infinite; }
+@keyframes shoot { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 6% { opacity: 0; translate: -260px 116px; } 100% { opacity: 0; translate: -260px 116px; } }
+@media (prefers-reduced-motion: reduce) { .sky .tw, .shoot { animation: none; } }
 .system canvas, .system .poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .system .poster { object-fit: contain; padding: 4% 14%; transition: opacity .8s; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) { .system .poster { padding: 4% 3% 4% calc(max(16px, (100vw - 1140px) / 2) + 456px); } }
@@ -143,6 +149,12 @@ section.block { padding-block: 56px 20px; }
 .finale { padding: 30px; text-align: center; display: grid; gap: 12px; justify-items: center; margin-block: 30px 40px; }
 .finale h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .finale p { margin: 0; color: var(--muted); max-width: 56ch; }
+.letter { position: relative; }
+.letter .cap { margin-bottom: 6px; }
+.stamp { position: absolute; top: 18px; right: 22px; width: 74px; padding: 7px 6px 5px; background: #fffdf6; border: 2px dashed rgba(195,154,76,.7); transform: rotate(5deg); display: grid; justify-items: center; gap: 2px; box-shadow: 0 6px 12px -8px rgba(43,53,80,.4); }
+.stamp img { width: 44px; height: 44px; }
+.stamp span { font: .48rem var(--mono); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+@media (max-width: 560px) { .stamp { width: 56px; top: 10px; right: 10px; } .stamp img { width: 32px; height: 32px; } }
 .addr { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; font-family: var(--mono); font-size: .9rem; }
 
 /* T-Cat guide */
@@ -172,13 +184,18 @@ section.block { padding-block: 56px 20px; }
 <main>
   <section class="hero" id="home" aria-labelledby="title">
     <div class="system" id="system">
+      <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="moon"><circle cx="1240" cy="130" r="34" fill="#f3d58a"/><circle cx="1258" cy="116" r="31" fill="#f4ead3"/></g>
+        <g fill="#d9b25e"><path class="tw" style="--t:0s" d="M620,83 L622.1,87.9 L627,90 L622.1,92.1 L620,97 L617.9,92.1 L613,90 L617.9,87.9Z"/><path class="tw" style="--t:1.3s" d="M900,55 L901.5,58.5 L905,60 L901.5,61.5 L900,65 L898.5,61.5 L895,60 L898.5,58.5Z"/><path class="tw" style="--t:2.1s" d="M1180,204 L1181.8,208.2 L1186,210 L1181.8,211.8 L1180,216 L1178.2,211.8 L1174,210 L1178.2,208.2Z"/><path class="tw" style="--t:0.7s" d="M760,515 L761.5,518.5 L765,520 L761.5,521.5 L760,525 L758.5,521.5 L755,520 L758.5,518.5Z"/><path class="tw" style="--t:1.7s" d="M1290,463 L1292.1,467.9 L1297,470 L1292.1,472.1 L1290,477 L1287.9,472.1 L1283,470 L1287.9,467.9Z"/><path class="tw" style="--t:2.6s" d="M560,326 L561.2,328.8 L564,330 L561.2,331.2 L560,334 L558.8,331.2 L556,330 L558.8,328.8Z"/><path class="tw" style="--t:0.4s" d="M1050,635 L1051.5,638.5 L1055,640 L1051.5,641.5 L1050,645 L1048.5,641.5 L1045,640 L1048.5,638.5Z"/><path class="tw" style="--t:3.1s" d="M1350,116 L1351.2,118.8 L1354,120 L1351.2,121.2 L1350,124 L1348.8,121.2 L1346,120 L1348.8,118.8Z"/></g>
+      </svg>
+      <i class="shoot" aria-hidden="true"></i>
       <img class="poster" src="assets/planet-poster.png" alt="The group sitting in a circle round a glowing atom on a small green planet">
       <canvas id="sys" aria-label="The group's planet with three research planets in orbit. Tap a planet to open that field; tap a person to open their page."></canvas>
       <div id="labels"></div>
       <div class="who" id="who" hidden></div>
     </div>
     <div class="intro">
-      <div class="cap">Theoretical Catalysis Group</div>
+      <div class="cap"><span class="no">I</span>Theoretical Catalysis Group</div>
       <h1 id="title">T-Cat’s Journey<em>Ziyun Wang Group · University of Auckland</em></h1>
       <p>Machine learning and first-principles chemistry for better catalysts.</p>
       <div class="ledger" aria-label="Group publication record">
@@ -212,7 +229,8 @@ section.block { padding-block: 56px 20px; }
   </section>
 
   <section class="wrap block" id="papers" aria-labelledby="papers-title">
-    <div class="sec-h"><div class="cap">Every paper</div><h2 id="papers-title">A galaxy of papers</h2><p>Each sphere is one of our papers: size is citations, colour is the field. Drag to spin it; click a sphere to open the paper.</p></div>
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="sec-h"><div class="cap"><span class="no">II</span>Every paper</div><h2 id="papers-title">A galaxy of papers</h2><p>Each sphere is one of our papers: size is citations, colour is the field. Drag to spin it; click a sphere to open the paper.</p></div>
     <div class="page galaxy" id="fieldWrap">
       <canvas id="field" aria-label="3D map of the group's papers"></canvas>
       <div class="big-year" id="bigYear" aria-hidden="true"></div>
@@ -227,13 +245,17 @@ section.block { padding-block: 56px 20px; }
   </section>
 
   <section class="wrap block" id="people" aria-labelledby="people-title">
-    <div class="sec-h"><div class="cap">The people</div><h2 id="people-title">Who lives on the planet</h2><p>Tap someone to visit their page.</p></div>
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="sec-h"><div class="cap"><span class="no">III</span>The people</div><h2 id="people-title">Who lives on the planet</h2><p>Tap someone to visit their page.</p></div>
     <div class="crew" id="crew"></div>
     <div class="after"><span></span><a class="sbtn" href="people.html#visitors">Visitors and alumni →</a></div>
   </section>
 
   <section class="wrap" id="join" aria-labelledby="join-title">
-    <div class="page finale">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="page finale letter">
+      <div class="stamp" aria-hidden="true"><img src="assets/shield.png" alt=""><span>Auckland · NZ</span></div>
+      <div class="cap"><span class="no">IV</span>A letter to you</div>
       <h2 id="join-title">Come and join the journey</h2>
       <p>We welcome PhD students, postdocs and visitors from chemistry, materials science, physics and computer science.</p>
       <div class="addr"><span id="email">ziyun.wang@auckland.ac.nz</span><button class="sbtn" id="copyEmail" type="button">Copy email</button></div>
@@ -241,7 +263,7 @@ section.block { padding-block: 56px 20px; }
   </section>
 </main>
 
-<footer class="foot"><div class="wrap"><img src="assets/logo.png" alt="The Theoretical Catalysis Group, New Zealand"><span>School of Chemical Sciences, University of Auckland · <a href="classic.html">Classic site</a></span></div></footer>
+<footer class="foot"><div class="wrap"><img src="assets/logo.png" alt="The Theoretical Catalysis Group, New Zealand"><span><i class="moon" aria-hidden="true"></i>School of Chemical Sciences, University of Auckland · <a href="classic.html">Classic site</a></span></div></footer>
 
 <div class="guide" id="guide">
   <img class="cat" src="assets/shield.png" alt="T-Cat, the group mascot" id="cat">
@@ -445,10 +467,10 @@ loadPeople().then(pp => {
 /* ---------- T-Cat guide ---------- */
 const Guide = (() => {
   const LINES = {
-    home: "Hello, I’m <b>T-Cat</b>. Tap one of the <b>three planets</b> to visit a field, or tap any of us.",
-    papers: "Every paper we’ve written. <b>Drag</b> to spin it and <b>tap</b> a sphere to read it.",
-    people: "My friends! Tap anyone to visit their page.",
-    join: "Like what you see? Come and play with atoms with us."
+    home: "Hello, I’m <b>T-Cat</b>. Each planet up there is a question we keep returning to. Tap one to visit, or tap any of us.",
+    papers: "Notes from our travels, one for every paper. <b>Drag</b> to turn the sky and <b>tap</b> one to read it.",
+    people: "My fellow travellers. Tap anyone to say hello.",
+    join: "There is always room for one more on a small planet."
   };
   let typing = null, hidden = false, last = "";
   function say(k) {
