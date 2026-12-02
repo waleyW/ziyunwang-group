@@ -44,6 +44,10 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; text-wrap
 .profile h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; }
 .focus { font: italic 500 1.3rem/1.35 var(--display); color: var(--muted); margin: 10px 0 18px; }
 .bio { margin: 0 0 20px; max-width: 62ch; }
+.fun { position: relative; max-width: 62ch; margin: 0 0 22px; padding: 14px 18px 14px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: rgba(255,255,255,.45); }
+.fun h2 { margin: 0 0 6px; font: italic 600 1.2rem var(--display); }
+.fun h2::before { content: "✧ "; color: var(--gold); }
+.fun p { margin: 0; }
 .contact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
 .contact .addr { font-family: var(--mono); font-size: .9rem; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -127,6 +131,7 @@ function profile(i) {
         <h1>${esc(p.name)}</h1>
         ${p.focus ? `<p class="focus">${esc(p.focus)}</p>` : `<p class="focus">Theoretical Catalysis Group</p>`}
         ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : `<p class="bio empty">A longer introduction is on its way.</p>`}
+        ${p.fun ? `<section class="fun"><h2>Off the clock</h2><p>${esc(p.fun)}</p></section>` : ""}
         ${p.email ? `<div class="contact"><span class="addr" id="addr">${esc(p.email)}</span><button class="sbtn" id="copy" type="button">Copy email</button></div>` : ""}
         ${p.links?.length ? `<div class="links">${p.links.map(l => l.url.startsWith("mailto:") ? `<a class="sbtn" href="${esc(l.url)}">${esc(l.label)}</a>` : `<a class="sbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
         ${sel.length || papers.length ? `<div class="orbit" aria-hidden="true"></div>` : ""}${sel.length ? `<section class="papers"><h2>Representative publications</h2><ol>${sel.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol><p class="allp"><a href="field.html#all">All ${PUBS.length} papers →</a></p></section>` : ""}
@@ -166,7 +171,7 @@ function route() {
 }
 addEventListener("hashchange", route);
 Promise.all([
-  fetch("data/people.json?v=1202d").then(r => r.json()),
+  fetch("data/people.json?v=1202j").then(r => r.json()),
   fetch("data/publications.json").then(r => r.json()).catch(() => ({ pubs: [] })),
   fetch("data/tags.json?v=1202f").then(r => r.json()).catch(() => ({ tags: {} }))
 ]).then(([pp, pubs, tg]) => { PEOPLE = pp.people; PUBS = pubs.pubs || []; TAGS = tg.tags || {}; wireMenus(PEOPLE); route(); })
