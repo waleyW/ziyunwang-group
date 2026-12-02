@@ -72,7 +72,7 @@ section.block { padding-block: 56px 20px; }
 .song-btn[aria-pressed="true"] .notes { animation: sway 1.6s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(-7deg); } }
 @media (max-width: 760px) { .song-dock { top: 12px; right: 14px; } .song-btn svg { width: 58px; } .song-tag { font-size: .9rem; } }
-.song-line { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: 6px 14px; border-radius: 999px; background: rgba(251,246,233,.9); border: 1px solid var(--line); font: italic 500 1.02rem/1.3 var(--display); color: var(--ink); text-align: right; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.song-line { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; width: max-content; white-space: nowrap; max-width: none; padding: 6px 14px; border-radius: 999px; background: rgba(251,246,233,.9); border: 1px solid var(--line); font: italic 500 1.02rem/1.3 var(--display); color: var(--ink); text-align: right; opacity: 0; transition: opacity .35s; pointer-events: none; }
 .song-line.on { opacity: 1; }
 .song-line:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .song-btn[aria-pressed="true"] .notes { animation: none; } .song-line { transition: none; } }
@@ -83,7 +83,7 @@ section.block { padding-block: 56px 20px; }
   .hero p { display: none; }
   .system { position: relative; height: 66svh; min-height: 420px; }
   .hint3d { display: none; }
-  .song-line { font-size: .92rem; max-width: calc(100vw - 110px); }
+  .song-line { font-size: .88rem; padding: 5px 12px; }
 }
 
 /* galaxy */
