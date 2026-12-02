@@ -63,9 +63,9 @@ section.block { padding-block: 56px 20px; }
 @media (max-width: 560px) { .pi-fig { width: 68px; height: 68px; } .pi-name { font-size: 1.25rem; } }
 .quick i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .song-dock { position: absolute; right: max(16px, calc((100vw - 1140px) / 2)); bottom: 18px; z-index: 3; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-.song-btn { height: 56px; flex: none; display: flex; align-items: flex-end; gap: 2px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .35s var(--bounce); }
+.song-btn { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .35s var(--bounce); }
 .song-btn svg { display: block; width: 56px; height: 56px; overflow: visible; }
-.song-tag { font: italic 600 1.05rem var(--display); color: var(--muted); padding-bottom: 6px; }
+.song-tag { font: italic 600 1rem/1 var(--display); color: var(--muted); margin-top: -4px; }
 .song-btn:hover .song-tag { color: var(--ink); }
 .song-btn:hover { transform: translateY(-3px); }
 .song-btn .chair { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -252,7 +252,7 @@ section.block { padding-block: 56px 20px; }
     </div>
     <div class="song-dock">
       <p class="song-line" id="songLine" aria-live="polite"></p>
-      <button class="song-btn" id="songBtn" type="button" aria-pressed="false" title="Our group song: Pull Up a Chair (made with Suno)" aria-label="Play our group song, Pull Up a Chair"><span class="song-tag">song</span><svg viewBox="0 0 64 64" aria-hidden="true">
+      <button class="song-btn" id="songBtn" type="button" aria-pressed="false" title="Our group song: Pull Up a Chair (made with Suno)" aria-label="Play our group song, Pull Up a Chair"><svg viewBox="0 0 64 64" aria-hidden="true">
           <ellipse cx="31" cy="57" rx="14" ry="2.4" fill="rgba(43,53,80,.12)"/>
           <g class="chair" stroke-linecap="round" stroke-linejoin="round" fill="none">
             <path d="M22 14 Q21.5 30 22 54" stroke="#8a5a3c" stroke-width="3.2"/>
@@ -262,7 +262,7 @@ section.block { padding-block: 56px 20px; }
             <path d="M40 36.5 Q40.5 46 40 54 M34 37 Q34 45 33.5 50" stroke="#8a5a3c" stroke-width="3"/>
           </g>
           <g class="notes" fill="#e0a93a"><path class="n1" d="M50 22 a3 2.3 0 1 1 -1.2 -1.9 V9 l6 -1.8 v2.6 l-4.8 1.4z"/><path class="n2" d="M45 33 a2.4 1.8 0 1 1 -1 -1.5 V24 l1 0z"/><path class="n3" d="M12 10 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z"/></g>
-        </svg></button>
+        </svg><span class="song-tag">song</span></button>
       <audio id="songAudio" preload="none" src="assets/song/pull-up-a-chair.mp3"></audio>
     </div>
   </section>
