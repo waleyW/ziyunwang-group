@@ -92,6 +92,16 @@ section.block { padding-block: 56px 20px; }
 .g-fields b { font: 600 1.35rem var(--display); }
 .g-fields span { font: .72rem var(--mono); color: var(--muted); }
 @media (max-width: 560px) { .g-fields { grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: center; } .g-fields a { padding: 4px; } .g-fields .disc { width: calc(var(--d) * .42); font-size: 1.3rem; } .g-fields .disc small { font-size: .48rem; } .g-fields b { font-size: .95rem; line-height: 1.1; } .g-fields span { font-size: .6rem; } .g-top .t { white-space: normal; } }
+.g-journey { display: block; width: 100%; max-width: 1060px; height: auto; margin: 0 auto; overflow: visible; }
+.g-journey .pl { cursor: pointer; }
+.g-journey .pl .body { transform-box: fill-box; transform-origin: center; animation: bob 5s ease-in-out infinite; animation-delay: var(--d); transition: transform .3s var(--bounce); }
+.g-journey .pl:hover .body { animation-play-state: paused; transform: translateY(-6px) scale(1.06); }
+.g-journey .nm { font: 600 17px var(--display); fill: var(--ink); text-anchor: middle; }
+.g-journey .mt { font: 10.5px var(--mono); fill: var(--muted); text-anchor: middle; }
+.g-journey .yr { font: italic 600 13px var(--display); fill: var(--muted); text-anchor: start; }
+.g-journey .pl:hover .nm { fill: #b71e19; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .g-journey .pl .body { animation: none; } }
 .g-topics { max-width: 900px; margin: 0 auto; display: grid; gap: 4px; }
 .g-topics a { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 18px; gap: 14px; align-items: end; text-decoration: none; color: var(--ink); padding: 6px 8px; border-radius: 8px; }
 .g-topics a:hover { background: rgba(251,246,233,.85); }
@@ -348,17 +358,34 @@ const Galaxy = (() => {
     const alt = $("#gAlt"), flat = mode !== "tower" && nodes.length;
     wrap.classList.toggle("flat", !!flat); alt.hidden = !flat; if (!flat) return;
     if (mode === "topics") {
-      // what we work on and when: one row per reaction topic, a small bar per year
-      const y0 = Math.min(...nodes.map(n => n.p.y)), y1 = Math.max(...nodes.map(n => n.p.y)), yrs = []; for (let y = y0; y <= y1; y++) yrs.push(y);
+      // the journey through our topics: one little planet per topic, in the order we first landed on it
       const rows = [...new Set(nodes.map(n => reactionOf(n.p)).filter(Boolean))].map(name => {
-        const own = nodes.filter(n => reactionOf(n.p) === name), per = yrs.map(y => own.filter(n => n.p.y === y).length);
-        const lead = TOPICS.map((_, i) => own.filter(n => n.topic === i).length), best = own.reduce((a, b) => b.p.c > a.p.c ? b : a);
-        return { name, n: own.length, per, lead, best, first: own.reduce((m, n) => Math.min(m, n.p.y), 9999) };
-      }).sort((a, b) => b.n - a.n), mx = Math.max(...rows.flatMap(r => r.per));
-      alt.innerHTML = `<div class="g-topics"><div class="g-axis"><span></span><span>${y0}</span><span>${y1}</span></div>${rows.map(r => `<a href="field.html#all?q=${encodeURIComponent(r.name)}" title="Most cited: ${esc(r.best.p.t)}">
-        <span class="nm"><b>${esc(r.name)}</b><small>${r.n} papers · since ${r.first}</small></span>
-        <span class="yrs">${r.per.map((v, k) => `<i style="height:${v ? 12 + 88 * v / mx : 0}%;background:${TOPICS[r.lead.indexOf(Math.max(...r.lead))].color}" title="${yrs[k]}: ${v}"></i>`).join("")}</span>
-        <span class="go">→</span></a>`).join("")}<p class="g-note">Bars are papers per year; colour is the field most of them belong to. Tap a topic to list its papers.</p></div>`;
+        const own = nodes.filter(n => reactionOf(n.p) === name), lead = TOPICS.map((_, i) => own.filter(n => n.topic === i).length);
+        const byY = {}; own.forEach(n => byY[n.p.y] = (byY[n.p.y] || 0) + 1);
+        return { name, n: own.length, first: Math.min(...own.map(n => n.p.y)), peak: +Object.entries(byY).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0], f: lead.indexOf(Math.max(...lead)) };
+      }).sort((a, b) => a.first - b.first || b.n - a.n), mx = Math.max(...rows.map(r => r.n));
+      const narrow = alt.clientWidth < 600, N = rows.length, VW = narrow ? 360 : 1000, VH = narrow ? 150 * N + 40 : 430;
+      const pos = rows.map((r, k) => narrow ? [k % 2 ? 250 : 110, 70 + k * 150] : [70 + k * (860 / Math.max(1, N - 1)), k % 2 ? 300 : 130]);
+      const path = pos.map(([x, y], k) => k ? `C${(pos[k - 1][0] + x) / 2 + (narrow ? 0 : 0)},${narrow ? pos[k - 1][1] + 75 : pos[k - 1][1]} ${(pos[k - 1][0] + x) / 2},${narrow ? y - 75 : y} ${x},${y}` : `M${x},${y}`).join(" ");
+      const planet = (r, [x, y], k) => {
+        const R = 16 + 30 * Math.sqrt(r.n / mx), c = TOPICS[r.f].color, ring = r.f === 0, h = hash(r.name);
+        return `<a href="field.html#all?q=${encodeURIComponent(r.name)}" class="pl" style="--d:${(k * .12).toFixed(2)}s"><title>${esc(r.name)}: ${r.n} papers</title>
+          <ellipse cx="${x}" cy="${y + R + 6}" rx="${R * .8}" ry="${R * .18}" fill="rgba(43,53,80,.10)"/>
+          <g class="body">${ring ? `<ellipse cx="${x}" cy="${y}" rx="${R * 1.6}" ry="${R * .45}" fill="none" stroke="#3f8fa0" stroke-width="2" transform="rotate(-14 ${x} ${y})"/>` : ""}
+          <circle cx="${x}" cy="${y}" r="${R}" fill="url(#pg${r.f})"/>
+          <path d="M${x - R * .92},${y - R * .25} Q${x},${y - R * 1.15} ${x + R * .92},${y - R * .25} Q${x},${y - R * .55} ${x - R * .92},${y - R * .25}Z" fill="#a9cb72" opacity=".85"/>
+          <circle cx="${x - R * (.2 + .3 * h)}" cy="${y + R * .35}" r="${R * .14}" fill="rgba(255,255,255,.28)"/><circle cx="${x + R * .35}" cy="${y + R * (.1 + .3 * h)}" r="${R * .09}" fill="rgba(255,255,255,.22)"/>
+          <path d="M${x + R * .15},${y - R * .78} v-${R * .6 + 10}" stroke="#2b3550" stroke-width="1.4"/><path d="M${x + R * .15},${y - R * .78 - R * .6 - 10} l12,4 l-12,4z" fill="#D46C5D"/></g>
+          <text x="${x}" y="${y + R + 26}" class="nm">${esc(r.name)}</text>
+          <text x="${x}" y="${y + R + 42}" class="mt">${r.n} papers · since ${r.first}</text>
+          <text x="${x + R * .15 + 15}" y="${y - R * .78 - R * .6 - 2}" class="yr">${r.first}</text></a>`;
+      };
+      const stars = Array.from({ length: 14 }, (_, k) => { const x = hash("sx" + k) * VW, y = hash("sy" + k) * VH; return `<path d="M${x},${y - 4} L${x + 1.2},${y - 1.2} L${x + 4},${y} L${x + 1.2},${y + 1.2} L${x},${y + 4} L${x - 1.2},${y + 1.2} L${x - 4},${y} L${x - 1.2},${y - 1.2}Z" fill="#e8c46a" opacity=".55"/>`; }).join("");
+      alt.innerHTML = `<svg class="g-journey" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Our research topics as little planets along the journey, in the order we started them">
+        <defs>${TOPICS.map((t, i) => `<radialGradient id="pg${i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fffaf0" stop-opacity=".9"/><stop offset=".25" stop-color="${t.color}" stop-opacity=".75"/><stop offset="1" stop-color="${t.color}"/></radialGradient>`).join("")}</defs>
+        ${stars}<path d="${path}" fill="none" stroke="rgba(43,53,80,.35)" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>
+        ${rows.map((r, k) => planet(r, pos[k], k)).join("")}</svg>
+        <p class="g-note">Each little planet is a research topic, sized by its papers, in the order we first landed on it. Tap one to read its papers.</p>`;
     } else {
       const top = [...nodes].sort((a, b) => b.p.c - a.p.c).slice(0, 8), mx = top[0].p.c || 1;
       alt.innerHTML = `<ol class="g-top">${top.map(n => `<li><a href="https://doi.org/${esc(n.p.doi)}" target="_blank" rel="noopener"><span class="t">${esc(n.p.t)}</span><span class="n">${fmt(n.p.c)}</span><span class="bar"><i style="width:${(100 * n.p.c / mx).toFixed(1)}%;background:${TOPICS[n.topic].color}"></i></span><span class="m">${esc(SHORT_J[n.p.j] || n.p.j)} · ${n.p.y} · ${esc(TOPICS[n.topic].name)}</span></a></li>`).join("")}</ol>`;
