@@ -149,7 +149,7 @@ section.block { padding-block: 56px 20px; }
 .finale { padding: 30px; text-align: center; display: grid; gap: 12px; justify-items: center; margin-block: 30px 40px; }
 .finale h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .finale p { margin: 0; color: var(--muted); max-width: 56ch; }
-.letter { position: relative; }
+.letter { position: relative; grid-template-columns: minmax(0, 1fr); }
 .letter .cap { margin-bottom: 6px; }
 .stamp { position: absolute; top: 18px; right: 22px; width: 74px; padding: 7px 6px 5px; background: #fffdf6; border: 2px dashed rgba(195,154,76,.7); transform: rotate(5deg); display: grid; justify-items: center; gap: 2px; box-shadow: 0 6px 12px -8px rgba(43,53,80,.4); }
 .stamp img { width: 44px; height: 44px; }
@@ -257,7 +257,8 @@ section.block { padding-block: 56px 20px; }
       <div class="stamp" aria-hidden="true"><img src="assets/shield.png" alt=""><span>Auckland · NZ</span></div>
       <div class="cap"><span class="no">IV</span>A letter to you</div>
       <h2 id="join-title">Come and join the journey</h2>
-      <p>We welcome PhD students, postdocs and visitors from chemistry, materials science, physics and computer science.</p>
+      <p>We are a small group on a small planet. We like people who keep asking why, who follow a question further than it needs to go, and who would rather understand a catalyst than simply make it work.</p>
+      <p>If there is an idea you can’t stop thinking about, write to us. Whatever your background, whatever stage you are at, there is a seat for you in our circle.</p>
       <div class="addr"><span id="email">ziyun.wang@auckland.ac.nz</span><button class="sbtn" id="copyEmail" type="button">Copy email</button></div>
     </div>
   </section>
