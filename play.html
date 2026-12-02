@@ -397,22 +397,18 @@ const Galaxy = (() => {
       const narrow = alt.clientWidth < 600, N = rows.length, VW = narrow ? 360 : 1000, VH = narrow ? 150 * N + 40 : 430;
       const pos = rows.map((r, k) => narrow ? [k % 2 ? 250 : 110, 70 + k * 150] : [70 + k * (860 / Math.max(1, N - 1)), k % 2 ? 300 : 130]);
       const path = pos.map(([x, y], k) => k ? `C${(pos[k - 1][0] + x) / 2 + (narrow ? 0 : 0)},${narrow ? pos[k - 1][1] + 75 : pos[k - 1][1]} ${(pos[k - 1][0] + x) / 2},${narrow ? y - 75 : y} ${x},${y}` : `M${x},${y}`).join(" ");
+      // little planets rendered in Blender with the same materials as the home planet (assets/topics/*.png)
+      const PIMG = { "Theory & methods": "theory", "Thermal catalysis": "thermal", "Water, O₂ & H₂": "water", "CO₂ & CO reduction": "co2", "Chemical synthesis": "synthesis", "Nitrogen & urea": "nitrogen", "PFAS & carbon capture": "pfas", "Batteries": "batteries", "Education": "education" };
       const planet = (r, [x, y], k) => {
-        const R = 16 + 30 * Math.sqrt(r.n / mx), c = TOPICS[r.f].color, ring = r.f === 0, h = hash(r.name);
+        const R = 18 + 28 * Math.sqrt(r.n / mx), D = R * 3.3, img = PIMG[r.name] || "co2";
         return `<a href="field.html#all?q=${encodeURIComponent(r.name)}" class="pl" style="--d:${(k * .12).toFixed(2)}s"><title>${esc(r.name)}: ${r.n} papers</title>
-          <ellipse cx="${x}" cy="${y + R + 6}" rx="${R * .8}" ry="${R * .18}" fill="rgba(43,53,80,.10)"/>
-          <g class="body">${ring ? `<ellipse cx="${x}" cy="${y}" rx="${R * 1.6}" ry="${R * .45}" fill="none" stroke="#3f8fa0" stroke-width="2" transform="rotate(-14 ${x} ${y})"/>` : ""}
-          <circle cx="${x}" cy="${y}" r="${R}" fill="url(#pg${r.f})"/>
-          <path d="M${x - R * .92},${y - R * .25} Q${x},${y - R * 1.15} ${x + R * .92},${y - R * .25} Q${x},${y - R * .55} ${x - R * .92},${y - R * .25}Z" fill="#a9cb72" opacity=".85"/>
-          <circle cx="${x - R * (.2 + .3 * h)}" cy="${y + R * .35}" r="${R * .14}" fill="rgba(255,255,255,.28)"/><circle cx="${x + R * .35}" cy="${y + R * (.1 + .3 * h)}" r="${R * .09}" fill="rgba(255,255,255,.22)"/>
-          <path d="M${x + R * .15},${y - R * .78} v-${R * .6 + 10}" stroke="#2b3550" stroke-width="1.4"/><path d="M${x + R * .15},${y - R * .78 - R * .6 - 10} l12,4 l-12,4z" fill="#D46C5D"/></g>
+          <ellipse cx="${x}" cy="${y + R + 4}" rx="${R * .75}" ry="${R * .16}" fill="rgba(43,53,80,.10)"/>
+          <g class="body"><image href="assets/topics/${img}.png?v=1202e" x="${x - D / 2}" y="${y - D * .63}" width="${D}" height="${D}"/></g>
           <text x="${x}" y="${y + R + 26}" class="nm">${esc(r.name)}</text>
-          <text x="${x}" y="${y + R + 42}" class="mt">${r.n} papers · since ${r.first}</text>
-          <text x="${x + R * .15 + 15}" y="${y - R * .78 - R * .6 - 2}" class="yr">${r.first}</text></a>`;
+          <text x="${x}" y="${y + R + 42}" class="mt">${r.n} papers · since ${r.first}</text></a>`;
       };
       const stars = Array.from({ length: 14 }, (_, k) => { const x = hash("sx" + k) * VW, y = hash("sy" + k) * VH; return `<path d="M${x},${y - 4} L${x + 1.2},${y - 1.2} L${x + 4},${y} L${x + 1.2},${y + 1.2} L${x},${y + 4} L${x - 1.2},${y + 1.2} L${x - 4},${y} L${x - 1.2},${y - 1.2}Z" fill="#e8c46a" opacity=".55"/>`; }).join("");
       alt.innerHTML = `<svg class="g-journey" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Our research topics as little planets along the journey, in the order we started them">
-        <defs>${TOPICS.map((t, i) => `<radialGradient id="pg${i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fffaf0" stop-opacity=".9"/><stop offset=".25" stop-color="${t.color}" stop-opacity=".75"/><stop offset="1" stop-color="${t.color}"/></radialGradient>`).join("")}</defs>
         ${stars}<path d="${path}" fill="none" stroke="rgba(43,53,80,.35)" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>
         ${rows.map((r, k) => planet(r, pos[k], k)).join("")}</svg>
         <p class="g-note">Each little planet is a research topic, sized by its papers, in the order we first landed on it. Tap one to read its papers.</p>`;
