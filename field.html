@@ -182,7 +182,7 @@ function row(p) {
 function renderList() {
   const idx = TOPICS.findIndex(t => t.key === key);
   let ps = key === "all" ? PAPERS : PAPERS.filter(p => topicOf(p) === idx);
-  if (query) { const q = query.toLowerCase(); ps = ps.filter(p => (p.t + " " + p.j + " " + p.a.join(" ")).toLowerCase().includes(q)); }
+  if (query) { const q = query.toLowerCase(); ps = ps.filter(p => (p.t + " " + p.j + " " + p.a.join(" ") + " " + reactionOf(p)).toLowerCase().includes(q)); }
   $("#count").textContent = PAPERS.length ? `${fmt(ps.length)} papers` : "";
   // no first-author experimental paper yet: leave the paper list out instead of a placeholder
   const none = key === "exp" && !ps.length && !query;
@@ -192,7 +192,7 @@ function renderList() {
   $("#moreBtn").hidden = ps.length <= shown;
 }
 function route() {
-  const k = location.hash.slice(1); key = ["ml", "dft", "exp", "all"].includes(k) ? k : "dft"; shown = 25; query = ""; $("#q").value = "";
+  const [k, qs] = location.hash.slice(1).split("?q="); key = ["ml", "dft", "exp", "all"].includes(k) ? k : "dft"; shown = 25; query = qs ? decodeURIComponent(qs) : ""; $("#q").value = query;   // field.html#all?q=… opens a search
   const t = TOPICS.find(x => x.key === key);
   document.title = `${t ? t.name : "All papers"} · T-Cat’s Journey`;
   $("#fieldCap").textContent = t ? "Planet · " + t.name : "Every planet";

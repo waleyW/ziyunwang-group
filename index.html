@@ -92,6 +92,18 @@ section.block { padding-block: 56px 20px; }
 .g-fields b { font: 600 1.35rem var(--display); }
 .g-fields span { font: .72rem var(--mono); color: var(--muted); }
 @media (max-width: 560px) { .g-fields { grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: center; } .g-fields a { padding: 4px; } .g-fields .disc { width: calc(var(--d) * .42); font-size: 1.3rem; } .g-fields .disc small { font-size: .48rem; } .g-fields b { font-size: .95rem; line-height: 1.1; } .g-fields span { font-size: .6rem; } .g-top .t { white-space: normal; } }
+.g-topics { max-width: 900px; margin: 0 auto; display: grid; gap: 4px; }
+.g-topics a { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 18px; gap: 14px; align-items: end; text-decoration: none; color: var(--ink); padding: 6px 8px; border-radius: 8px; }
+.g-topics a:hover { background: rgba(251,246,233,.85); }
+.g-topics .nm b { display: block; font: 600 1.02rem/1.15 var(--display); }
+.g-topics .nm small { font: .66rem var(--mono); color: var(--muted); }
+.g-topics .yrs { display: flex; align-items: flex-end; gap: 2px; height: 34px; border-bottom: 1px solid var(--line); }
+.g-topics .yrs i { flex: 1; border-radius: 2px 2px 0 0; opacity: .85; }
+.g-topics .go { color: var(--muted); }
+.g-axis { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 18px; gap: 14px; padding: 0 8px; font: .66rem var(--mono); color: var(--muted); }
+.g-axis span:nth-child(3) { text-align: right; grid-column: 2; grid-row: 1; } .g-axis span:nth-child(2) { grid-column: 2; grid-row: 1; }
+.g-note { font: .7rem var(--mono); color: var(--muted); margin: 8px 8px 0; }
+@media (max-width: 560px) { .g-topics a, .g-axis { grid-template-columns: 112px 1fr; gap: 8px; } .g-topics .go { display: none; } }
 .g-top { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; display: grid; gap: 10px; }
 .g-top a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; text-decoration: none; color: var(--ink); padding: 6px 10px; border-radius: 8px; }
 .g-top a:hover { background: rgba(251,246,233,.85); }
@@ -198,7 +210,7 @@ section.block { padding-block: 56px 20px; }
       <div class="g-alt" id="gAlt" hidden></div>
       <div class="g-over t"><div class="legend" id="legend"></div><button class="sbtn" id="replay">Replay the years</button></div>
       <div class="g-over b"><div class="seg" id="modes" role="group" aria-label="Arrange papers">
-        <button class="sbtn" data-m="tower" aria-pressed="true">Time tower</button><button class="sbtn" data-m="topics" aria-pressed="false">By field</button><button class="sbtn" data-m="impact" aria-pressed="false">Most cited</button></div>
+        <button class="sbtn" data-m="tower" aria-pressed="true">Time tower</button><button class="sbtn" data-m="topics" aria-pressed="false">By topic</button><button class="sbtn" data-m="impact" aria-pressed="false">Most cited</button></div>
         <span class="mono" id="syncText" style="background:rgba(251,246,233,.85);border-radius:4px;padding:2px 8px">Loading…</span></div>
     </div>
     <div class="after"><span class="mono">Papers from OpenAlex, matched by ORCID and refreshed automatically</span><a class="sbtn" href="field.html#all">Read the full list →</a></div>
@@ -336,8 +348,17 @@ const Galaxy = (() => {
     const alt = $("#gAlt"), flat = mode !== "tower" && nodes.length;
     wrap.classList.toggle("flat", !!flat); alt.hidden = !flat; if (!flat) return;
     if (mode === "topics") {
-      const st = TOPICS.map((t, i) => { const own = nodes.filter(n => n.topic === i); return { t, n: own.length, c: own.reduce((s, n) => s + n.p.c, 0) }; }), mx = Math.max(...st.map(x => x.n));
-      alt.innerHTML = `<div class="g-fields">${st.map(x => { const d = Math.round(90 + 150 * Math.sqrt(x.n / mx)); return `<a href="field.html#${x.t.key}"><div class="disc" style="--d:${d}px;background:radial-gradient(circle at 35% 30%, ${x.t.color}cc, ${x.t.color})"><div>${x.n}<small>papers</small></div></div><b>${esc(x.t.name)}</b><span>${x.n ? fmt(x.c) + " citations · open →" : "first papers coming · open →"}</span></a>`; }).join("")}</div>`;
+      // what we work on and when: one row per reaction topic, a small bar per year
+      const y0 = Math.min(...nodes.map(n => n.p.y)), y1 = Math.max(...nodes.map(n => n.p.y)), yrs = []; for (let y = y0; y <= y1; y++) yrs.push(y);
+      const rows = [...new Set(nodes.map(n => reactionOf(n.p)).filter(Boolean))].map(name => {
+        const own = nodes.filter(n => reactionOf(n.p) === name), per = yrs.map(y => own.filter(n => n.p.y === y).length);
+        const lead = TOPICS.map((_, i) => own.filter(n => n.topic === i).length), best = own.reduce((a, b) => b.p.c > a.p.c ? b : a);
+        return { name, n: own.length, per, lead, best, first: own.reduce((m, n) => Math.min(m, n.p.y), 9999) };
+      }).sort((a, b) => b.n - a.n), mx = Math.max(...rows.flatMap(r => r.per));
+      alt.innerHTML = `<div class="g-topics"><div class="g-axis"><span></span><span>${y0}</span><span>${y1}</span></div>${rows.map(r => `<a href="field.html#all?q=${encodeURIComponent(r.name)}" title="Most cited: ${esc(r.best.p.t)}">
+        <span class="nm"><b>${esc(r.name)}</b><small>${r.n} papers · since ${r.first}</small></span>
+        <span class="yrs">${r.per.map((v, k) => `<i style="height:${v ? 12 + 88 * v / mx : 0}%;background:${TOPICS[r.lead.indexOf(Math.max(...r.lead))].color}" title="${yrs[k]}: ${v}"></i>`).join("")}</span>
+        <span class="go">→</span></a>`).join("")}<p class="g-note">Bars are papers per year; colour is the field most of them belong to. Tap a topic to list its papers.</p></div>`;
     } else {
       const top = [...nodes].sort((a, b) => b.p.c - a.p.c).slice(0, 8), mx = top[0].p.c || 1;
       alt.innerHTML = `<ol class="g-top">${top.map(n => `<li><a href="https://doi.org/${esc(n.p.doi)}" target="_blank" rel="noopener"><span class="t">${esc(n.p.t)}</span><span class="n">${fmt(n.p.c)}</span><span class="bar"><i style="width:${(100 * n.p.c / mx).toFixed(1)}%;background:${TOPICS[n.topic].color}"></i></span><span class="m">${esc(SHORT_J[n.p.j] || n.p.j)} · ${n.p.y} · ${esc(TOPICS[n.topic].name)}</span></a></li>`).join("")}</ol>`;
