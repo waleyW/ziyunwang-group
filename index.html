@@ -556,7 +556,7 @@ loadModel(["assets/planet.glb?v=1129b", "assets/planet.glb.wasm"], g => {
   g.scene.getObjectByName("atom")?.children.forEach((c, i) => { if (c.children.length) spinners.push({ o: c, s: .6 + i * .25 }); });
   if (++loaded) { wrap.classList.add("live"); kick(); }
 });
-loadModel(["assets/fields.glb", "assets/fields.glb.wasm"], g => {
+loadModel(["assets/fields.glb?v=1202g", "assets/fields.glb.wasm?v=1202g"], g => {
   g.scene.traverse(prep);
   const roots = []; g.scene.traverse(o => { if (o.userData && o.userData.field) roots.push(o); });
   roots.forEach(r => {

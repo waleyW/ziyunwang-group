@@ -121,7 +121,7 @@
     <ol class="pubs" id="list"></ol>
     <div class="more"><button class="sbtn" id="moreBtn">Show more</button></div>
     <nav class="others" aria-label="Other fields">
-      <a href="field.html#ml" data-k="ml"><img src="assets/field-ml.png" alt=""><b>Machine learning</b></a>
+      <a href="field.html#ml" data-k="ml"><img src="assets/field-ml.png?v=1202g" alt=""><b>Machine learning</b></a>
       <a href="field.html#dft" data-k="dft"><img src="assets/field-dft.png" alt=""><b>DFT calculation</b></a>
       <a href="field.html#exp" data-k="exp"><img src="assets/field-exp.png" alt=""><b>Experiment</b></a>
     </nav>
@@ -256,7 +256,7 @@ function route() {
   $("#fieldCap").textContent = t ? "Planet · " + t.name : "Every planet";
   $("#fieldTitle").textContent = t ? t.name : "All our papers";
   $("#papersTitle").textContent = key === "exp" ? "Our own experimental papers" : t ? `Our ${t.name.toLowerCase()} papers` : "Every paper, newest first";
-  $("#fieldImg").src = `assets/field-${t ? key : "dft"}.png`;
+  $("#fieldImg").src = `assets/field-${t ? key : "dft"}.png?v=1202g`;
   document.querySelectorAll(".others a").forEach(a => a.classList.toggle("on", a.dataset.k === key));
   $("#banner").hidden = key === "all" || !FIELDS;
   if (key !== "all" && FIELDS) mount(0);
