@@ -75,7 +75,7 @@ function loadPapers(onData) {
 }
 // visitors and alumni have pages but no seat (or cartoon) on the planet
 const onPlanet = p => p.role !== "Visitors" && p.role !== "Alumni" && p.role !== "Graduates";
-const loadPeople = () => fetch("data/people.json?v=1202j").then(r => r.json()).then(d => d.people.filter(onPlanet)).catch(() => []);
+const loadPeople = () => fetch("data/people.json?v=1202k").then(r => r.json()).then(d => d.people.filter(onPlanet)).catch(() => []);
 
 /* ---------- tiny 3D kit for canvas drawings ---------- */
 function project(x, y, z, c) {
