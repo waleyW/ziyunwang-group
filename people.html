@@ -165,7 +165,7 @@ function route() {
 }
 addEventListener("hashchange", route);
 Promise.all([
-  fetch("data/people.json?v=1202c").then(r => r.json()),
+  fetch("data/people.json?v=1202d").then(r => r.json()),
   fetch("data/publications.json").then(r => r.json()).catch(() => ({ pubs: [] }))
 ]).then(([pp, pubs]) => { PEOPLE = pp.people; PUBS = pubs.pubs || []; wireMenus(PEOPLE); route(); })
   .catch(() => { $("#view").innerHTML = `<p class="empty" style="padding:40px 0">The people list could not be loaded. Reload to try again.</p>`; });
