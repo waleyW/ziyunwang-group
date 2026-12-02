@@ -82,6 +82,24 @@ section.block { padding-block: 56px 20px; }
 .scan.on { opacity: 1; } .scan.pinned { pointer-events: auto; }
 .scan b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 1.02rem; }
 .scan .m { color: var(--muted); font: .7rem var(--mono); }
+.galaxy.flat #field, .galaxy.flat .g-over.t, .galaxy.flat .big-year, .galaxy.flat .scan { visibility: hidden; }
+.g-alt { position: absolute; inset: 0 0 56px; overflow-y: auto; padding: 26px clamp(14px, 4vw, 48px) 10px; }
+.g-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; align-items: end; height: 100%; }
+.g-fields a { text-decoration: none; display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px; border-radius: 14px; transition: transform .35s var(--bounce), background .3s; }
+.g-fields a:hover { transform: translateY(-5px); background: rgba(251,246,233,.8); }
+.g-fields .disc { width: var(--d); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 600 clamp(1.8rem, 4vw, 2.6rem)/1 var(--display); box-shadow: inset 0 -10px 24px rgba(0,0,0,.12), 0 14px 26px -18px rgba(43,53,80,.6); }
+.g-fields .disc small { display: block; font: .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .9; margin-top: 4px; }
+.g-fields b { font: 600 1.35rem var(--display); }
+.g-fields span { font: .72rem var(--mono); color: var(--muted); }
+@media (max-width: 560px) { .g-fields { grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: center; } .g-fields a { padding: 4px; } .g-fields .disc { width: calc(var(--d) * .42); font-size: 1.3rem; } .g-fields .disc small { font-size: .48rem; } .g-fields b { font-size: .95rem; line-height: 1.1; } .g-fields span { font-size: .6rem; } .g-top .t { white-space: normal; } }
+.g-top { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; display: grid; gap: 10px; }
+.g-top a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; text-decoration: none; color: var(--ink); padding: 6px 10px; border-radius: 8px; }
+.g-top a:hover { background: rgba(251,246,233,.85); }
+.g-top .t { font: 600 1rem/1.25 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-top .n { font: 600 1rem var(--mono); text-align: right; }
+.g-top .bar { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: rgba(43,53,80,.08); overflow: hidden; }
+.g-top .bar i { display: block; height: 100%; border-radius: 4px; }
+.g-top .m { grid-column: 1 / -1; font: .7rem var(--mono); color: var(--muted); }
 .after { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 
 /* people */
@@ -177,9 +195,10 @@ section.block { padding-block: 56px 20px; }
       <canvas id="field" aria-label="3D map of the group's papers"></canvas>
       <div class="big-year" id="bigYear" aria-hidden="true"></div>
       <div class="scan" id="scan"></div>
+      <div class="g-alt" id="gAlt" hidden></div>
       <div class="g-over t"><div class="legend" id="legend"></div><button class="sbtn" id="replay">Replay the years</button></div>
       <div class="g-over b"><div class="seg" id="modes" role="group" aria-label="Arrange papers">
-        <button class="sbtn" data-m="tower" aria-pressed="true">Time tower</button><button class="sbtn" data-m="topics" aria-pressed="false">Field moons</button><button class="sbtn" data-m="impact" aria-pressed="false">Impact</button></div>
+        <button class="sbtn" data-m="tower" aria-pressed="true">Time tower</button><button class="sbtn" data-m="topics" aria-pressed="false">By field</button><button class="sbtn" data-m="impact" aria-pressed="false">Most cited</button></div>
         <span class="mono" id="syncText" style="background:rgba(251,246,233,.85);border-radius:4px;padding:2px 8px">Loading…</span></div>
     </div>
     <div class="after"><span class="mono">Papers from OpenAlex, matched by ORCID and refreshed automatically</span><a class="sbtn" href="field.html#all">Read the full list →</a></div>
@@ -222,7 +241,7 @@ const Galaxy = (() => {
       n.p = p; n.topic = topicOf(p); n.ai = n.topic === 0; n.time = p.d ? +p.d.slice(0, 4) + (+p.d.slice(5, 7) - 1) / 12 : p.y; n.base = 2.4 + Math.sqrt(p.c) * .42;
       n.co = new Set(p.a.filter(x => x !== "Ziyun Wang")); return n;
     });
-    layout();
+    layout(); renderFlat();
   }
   function layout() {
     if (!nodes.length) return;
@@ -312,6 +331,18 @@ const Galaxy = (() => {
     if (visible) kick();
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  // "By field" and "Most cited" are calm, flat views (no swarm of spheres); the tower stays 3D
+  function renderFlat() {
+    const alt = $("#gAlt"), flat = mode !== "tower" && nodes.length;
+    wrap.classList.toggle("flat", !!flat); alt.hidden = !flat; if (!flat) return;
+    if (mode === "topics") {
+      const st = TOPICS.map((t, i) => { const own = nodes.filter(n => n.topic === i); return { t, n: own.length, c: own.reduce((s, n) => s + n.p.c, 0) }; }), mx = Math.max(...st.map(x => x.n));
+      alt.innerHTML = `<div class="g-fields">${st.map(x => { const d = Math.round(90 + 150 * Math.sqrt(x.n / mx)); return `<a href="field.html#${x.t.key}"><div class="disc" style="--d:${d}px;background:radial-gradient(circle at 35% 30%, ${x.t.color}cc, ${x.t.color})"><div>${x.n}<small>papers</small></div></div><b>${esc(x.t.name)}</b><span>${x.n ? fmt(x.c) + " citations · open →" : "first papers coming · open →"}</span></a>`; }).join("")}</div>`;
+    } else {
+      const top = [...nodes].sort((a, b) => b.p.c - a.p.c).slice(0, 8), mx = top[0].p.c || 1;
+      alt.innerHTML = `<ol class="g-top">${top.map(n => `<li><a href="https://doi.org/${esc(n.p.doi)}" target="_blank" rel="noopener"><span class="t">${esc(n.p.t)}</span><span class="n">${fmt(n.p.c)}</span><span class="bar"><i style="width:${(100 * n.p.c / mx).toFixed(1)}%;background:${TOPICS[n.topic].color}"></i></span><span class="m">${esc(SHORT_J[n.p.j] || n.p.j)} · ${n.p.y} · ${esc(TOPICS[n.topic].name)}</span></a></li>`).join("")}</ol>`;
+    }
+  }
   function showScan() {
     if (!hover) { scan.classList.remove("on"); cv.style.cursor = "grab"; return; }
     const p = hover.p;
@@ -336,7 +367,7 @@ const Galaxy = (() => {
   });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(wrap);
   return {
-    setData, setMode(m) { mode = m; cam.touched = 0; layout(); }, setTopic(t) { topic = t; },
+    setData, setMode(m) { mode = m; cam.touched = 0; layout(); renderFlat(); }, setTopic(t) { topic = t; },
     replay() { if (!nodes.length) return; const from = Math.floor(Math.min(...nodes.map(n => n.time))), to = Math.max(...nodes.map(n => n.time)); play = { from, to, t: from, start: performance.now(), dur: REDUCE ? 1 : 9000 }; nodes.forEach(n => n.a = 0); $("#replay").textContent = "Replaying…"; kick(); }
   };
 })();
