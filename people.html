@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1202b">
+<link rel="stylesheet" href="css/site.css?v=1202e">
 <style>
 /* Same storybook as T-Cat's Journey: parchment, ink, gold. One person per page, chosen by #slug. Single light theme by design. */
 :root {
@@ -91,7 +91,7 @@ footer { color: var(--muted); font-size: .82rem; padding-block: 20px 40px; borde
   <a class="me" href="play.html"><img src="assets/shield.png" alt=""><b>T-Cat’s Journey</b></a>
   <nav aria-label="Site">
     <a href="play.html">Home</a>
-    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
+    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">How we work</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a><span class="dh">What we work on</span><a href="field.html#topic/co2">CO₂ & CO reduction</a><a href="field.html#topic/water">Water splitting & fuel cells</a><a href="field.html#topic/thermal">Thermal catalysis</a><a href="field.html#topic/synthesis">Chemical synthesis</a><a href="field.html#topic/nitrogen">Nitrogen cycle</a><a href="field.html#topic/batteries">Batteries</a><a href="field.html#topic/pfas">Environmental catalysis</a><a href="field.html#topic/materials">Materials & interfaces</a></div></details>
     <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#graduates">Graduated</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
     <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
     <a href="play.html#join">Contact</a>
@@ -131,6 +131,7 @@ function profile(i) {
         ${p.links?.length ? `<div class="links">${p.links.map(l => l.url.startsWith("mailto:") ? `<a class="sbtn" href="${esc(l.url)}">${esc(l.label)}</a>` : `<a class="sbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
         ${sel.length || papers.length ? `<div class="orbit" aria-hidden="true"></div>` : ""}${sel.length ? `<section class="papers"><h2>Selected publications</h2><ol>${sel.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol><p class="allp"><a href="field.html#all">All ${PUBS.length} papers →</a></p></section>` : ""}
         ${papers.length && !sel.length ? `<section class="papers"><h2>Recent papers with the group</h2><ol>${papers.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol></section>` : ""}
+        ${p.slug === "ziyun-wang" ? (() => { const tch = PUBS.filter(x => TAGS[(x.doi || "").toLowerCase()] === "Education"); return tch.length ? `<section class="papers"><h2>Teaching</h2><ol>${tch.map(x => `<li><a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="j">${esc(x.j)}, ${x.y}</div></li>`).join("")}</ol></section>` : ""; })() : ""}
         ${p.source ? `<p class="source">Introduction adapted from the <a href="${esc(p.source)}" target="_blank" rel="noopener">group website</a>.</p>` : ""}
       </div>
     </article>
@@ -166,8 +167,9 @@ function route() {
 addEventListener("hashchange", route);
 Promise.all([
   fetch("data/people.json?v=1202d").then(r => r.json()),
-  fetch("data/publications.json").then(r => r.json()).catch(() => ({ pubs: [] }))
-]).then(([pp, pubs]) => { PEOPLE = pp.people; PUBS = pubs.pubs || []; wireMenus(PEOPLE); route(); })
+  fetch("data/publications.json").then(r => r.json()).catch(() => ({ pubs: [] })),
+  fetch("data/tags.json?v=1202f").then(r => r.json()).catch(() => ({ tags: {} }))
+]).then(([pp, pubs, tg]) => { PEOPLE = pp.people; PUBS = pubs.pubs || []; TAGS = tg.tags || {}; wireMenus(PEOPLE); route(); })
   .catch(() => { $("#view").innerHTML = `<p class="empty" style="padding:40px 0">The people list could not be loaded. Reload to try again.</p>`; });
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>

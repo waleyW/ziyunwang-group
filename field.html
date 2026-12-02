@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1202b">
+<link rel="stylesheet" href="css/site.css?v=1202e">
 <style>
 /* A field page, in the order the Open Catalyst pages use: try it, what it is, how it works, its limits, the papers. */
 .banner { border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 50% 30%, #fffaf0, #efe3c7); }
@@ -77,6 +77,19 @@
 @media (prefers-reduced-motion: reduce) { .head img, .others img { animation: none; } }
 .others b { font: 600 1.15rem var(--display); }
 .others a.on { opacity: .4; pointer-events: none; }
+.others[hidden] { display: none; }
+.others.tlist { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); row-gap: 22px; }
+.others.tlist img { width: 92px; }
+.others.tlist b { font-size: 1rem; line-height: 1.2; }
+.others.tlist::before { display: none; }
+.tchips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 26px; }
+.tchips:empty { display: none; }
+.tchips .cap { width: 100%; margin-bottom: 2px; }
+.tchips a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 6px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.5); text-decoration: none; color: var(--ink); font: 600 .95rem var(--display); transition: transform .3s var(--bounce), border-color .2s; }
+.tchips a:hover { transform: translateY(-2px); border-color: var(--ink); }
+.tchips a img { width: 30px; height: 30px; }
+.tchips a i { width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; }
+.tchips a b { font: 11px var(--mono); color: var(--muted); }
 </style>
 </head>
 <body>
@@ -84,7 +97,7 @@
   <a class="me" href="play.html"><img src="assets/shield.png" alt=""><b>T-Cat’s Journey</b></a>
   <nav aria-label="Site">
     <a href="play.html">Home</a>
-    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
+    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">How we work</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a><span class="dh">What we work on</span><a href="field.html#topic/co2">CO₂ & CO reduction</a><a href="field.html#topic/water">Water splitting & fuel cells</a><a href="field.html#topic/thermal">Thermal catalysis</a><a href="field.html#topic/synthesis">Chemical synthesis</a><a href="field.html#topic/nitrogen">Nitrogen cycle</a><a href="field.html#topic/batteries">Batteries</a><a href="field.html#topic/pfas">Environmental catalysis</a><a href="field.html#topic/materials">Materials & interfaces</a></div></details>
     <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#graduates">Graduated</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
     <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
     <a href="play.html#join">Contact</a>
@@ -101,6 +114,7 @@
   <div class="wrap">
     <div class="head"><img id="fieldImg" src="assets/field-dft.png" alt=""><div><div class="cap" id="fieldCap"></div><h1 id="fieldTitle">Fields</h1><div class="tag" id="tagline"></div></div></div>
     <div class="overview" id="overview"></div>
+    <div class="tchips" id="tchips"></div>
     <div id="groups"></div>
     <div id="limits"></div>
     <div class="papers-h"><h2 id="papersTitle">Papers</h2><input id="q" type="search" placeholder="Search titles, journals, authors" aria-label="Search papers"><span class="mono" id="count"></span></div>
@@ -111,6 +125,7 @@
       <a href="field.html#dft" data-k="dft"><img src="assets/field-dft.png" alt=""><b>DFT calculation</b></a>
       <a href="field.html#exp" data-k="exp"><img src="assets/field-exp.png" alt=""><b>Experiment</b></a>
     </nav>
+    <nav class="others tlist" id="otherTopics" aria-label="Other topics" hidden></nav>
   </div>
 </main>
 <div class="orbit" aria-hidden="true"></div>
@@ -132,7 +147,8 @@ const CTL = {
   screen: `<button class="sbtn gold" data-act="run">Screen 1,000 candidates</button><button class="sbtn" data-act="reset">Reset</button>`,
   "": ""
 };
-let PAPERS = [], FIELDS = null, TOOLS = [], key = "dft", query = "", shown = 25;
+let PAPERS = [], FIELDS = null, TOOLS = [], TLIST = [], TP = null, key = "dft", query = "", shown = 25;
+const inTopic = p => TP && reactionOf(p) === TP.name;
 const byDoi = doi => PAPERS.find(p => (p.doi || "").toLowerCase() === doi.toLowerCase());
 
 function mount(i) {
@@ -161,12 +177,34 @@ function card(c) {
       ${tool ? (tool.url ? `<a href="${esc(tool.url)}" target="_blank" rel="noopener">Launch ${esc(tool.name)} ↗</a>` : `<span class="soon">online demo coming soon</span>`) : ""}
       ${demoIdx >= 0 ? `<button data-try="${demoIdx}">Try a version above ↑</button>` : ""}</div></article>`;
 }
+function renderTopic() {
+  // a research topic (what we work on): a few sentences, how we reach it, the best-known papers
+  const ps = PAPERS.filter(inTopic), top = [...ps].sort((a, b) => b.c - a.c).slice(0, 4);
+  const first = ps.length ? Math.min(...ps.map(p => p.y)) : "";
+  $("#tagline").textContent = ps.length ? `${ps.length} papers · since ${first}` : "";
+  $("#overview").innerHTML = `<p>${esc(TP.blurb)}</p>`;
+  const by = TOPICS.map((t, i) => ({ t, n: ps.filter(p => topicOf(p) === i).length })).filter(x => x.n);
+  $("#tchips").innerHTML = by.length ? `<span class="cap">How we reach it</span>${by.map(x => `<a href="field.html#${x.t.key}"><i style="background:${x.t.color}"></i>${esc(x.t.name)} <b>${x.n}</b></a>`).join("")}` : "";
+  $("#groups").innerHTML = top.length ? `<section class="grp"><h2>Best-known papers</h2><p>The most cited of our papers on this topic.</p><ol class="pubs">${top.map(row).join("")}</ol></section>` : "";
+  $("#limits").innerHTML = "";
+}
+function topicChips() {
+  // on a method page: which topics this planet works on
+  if (key === "all" || TP || !PAPERS.length || !TLIST.length) { if (!TP) $("#tchips").innerHTML = ""; return; }
+  const idx = TOPICS.findIndex(t => t.key === key), ps = PAPERS.filter(p => topicOf(p) === idx);
+  const by = TLIST.map(t => ({ t, n: ps.filter(p => reactionOf(p) === t.name).length })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  $("#tchips").innerHTML = by.length ? `<span class="cap">Topics on this planet</span>${by.map(x => `<a href="field.html#topic/${x.t.slug}"><img src="assets/topics/${x.t.slug}.png?v=1202f" alt="">${esc(x.t.name)} <b>${x.n}</b></a>`).join("")}` : "";
+}
 function renderField() {
+  if (TP) { renderTopic(); return; }
   const f = FIELDS?.[key]; if (!f) { $("#overview").innerHTML = $("#groups").innerHTML = $("#limits").innerHTML = ""; return; }
   $("#tagline").textContent = f.tagline;
   $("#overview").innerHTML = f.overview.map(t => `<p>${esc(t)}</p>`).join("");
   let g = f.groups.map(gr => `<section class="grp"><h2>${esc(gr.title)}</h2>${gr.text ? `<p>${esc(gr.text)}</p>` : ""}${gr.cards ? `<div class="cards">${gr.cards.map(card).join("")}</div>` : ""}${gr.papers ? `<ol class="pubs">${gr.papers.map(byDoi).filter(Boolean).map(row).join("")}</ol>` : ""}</section>`).join("");
   if (f.collab?.length) g += `<section class="grp"><h2>${esc(f.collab_title)}</h2><p>Papers where our calculations sit alongside our collaborators’ experiments.</p><ol class="pubs">${f.collab.map(byDoi).filter(Boolean).map(row).join("")}</ol></section>`;
+  // method and theory papers belong to the method layer, not to a topic
+  const idx = TOPICS.findIndex(t => t.key === key), meth = PAPERS.filter(p => reactionOf(p) === "Theory & methods" && topicOf(p) === idx).sort((a, b) => b.c - a.c);
+  if (meth.length) g += `<section class="grp"><h2>Methods and theory we developed</h2><p>General tools for catalyst design that are not tied to one reaction: descriptors and scaling relations, free-energy landscapes, optimisation frameworks and graph neural networks.</p><ol class="pubs">${meth.map(row).join("")}</ol></section>`;
   if (f.reviews?.length) { const rs = f.reviews.map(byDoi).filter(Boolean); if (rs.length) g += `<p class="reviews">Our reviews: ${rs.map(r => `<a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">${esc(r.t)}</a> (${esc(jname(r.j))}, ${r.y})`).join("; ")}.</p>`; }
   $("#groups").innerHTML = g;
   $("#groups").querySelectorAll("[data-try]").forEach(b => b.addEventListener("click", () => { mount(+b.dataset.try); $("#banner").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth" }); }));
@@ -181,12 +219,12 @@ function row(p) {
   const tp = TOPICS[topicOf(p)], r = reactionOf(p);
   return `<li class="pub"><div class="when">${esc(p.d.slice(0, 7) || p.y)}</div>
     <div><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><div class="au">${authors(p.a)}</div>
-    <div class="meta"><span class="jr">${esc(jname(p.j))}</span>${key === "all" ? `<span class="tagm" style="color:${tp.color};border-color:${tp.color}">${esc(tp.name)}</span>` : ""}${r ? `<span class="tagm">${esc(r)}</span>` : ""}</div></div>
+    <div class="meta"><span class="jr">${esc(jname(p.j))}</span>${key === "all" || TP ? `<span class="tagm" style="color:${tp.color};border-color:${tp.color}">${esc(tp.name)}</span>` : ""}${r ? `<span class="tagm">${esc(r)}</span>` : ""}</div></div>
     <div class="cites">${fmt(p.c)} cites</div></li>`;
 }
 function renderList() {
   const idx = TOPICS.findIndex(t => t.key === key);
-  let ps = key === "all" ? PAPERS : PAPERS.filter(p => topicOf(p) === idx);
+  let ps = TP ? PAPERS.filter(inTopic) : key === "all" ? PAPERS : PAPERS.filter(p => topicOf(p) === idx);
   if (query) { const q = query.toLowerCase(); ps = ps.filter(p => (p.t + " " + p.j + " " + p.a.join(" ") + " " + reactionOf(p)).toLowerCase().includes(q)); }
   $("#count").textContent = PAPERS.length ? `${fmt(ps.length)} papers` : "";
   // no first-author experimental paper yet: leave the paper list out instead of a placeholder
@@ -195,9 +233,24 @@ function renderList() {
   if (none) { $("#moreBtn").hidden = true; return; }
   $("#list").innerHTML = ps.slice(0, shown).map(row).join("") || `<li class="pub"><div></div><div>No papers match. Clear the search.</div></li>`;
   $("#moreBtn").hidden = ps.length <= shown;
+  topicChips();
 }
 function route() {
-  const [k, qs] = location.hash.slice(1).split("?q="); key = ["ml", "dft", "exp", "all"].includes(k) ? k : "dft"; shown = 25; query = qs ? decodeURIComponent(qs) : ""; $("#q").value = query;   // field.html#all?q=… opens a search
+  const [k, qs] = location.hash.slice(1).split("?q="); shown = 25; query = qs ? decodeURIComponent(qs) : ""; $("#q").value = query;   // field.html#all?q=… opens a search
+  TP = k.startsWith("topic/") ? TLIST.find(x => x.slug === k.slice(6)) || null : null;   // field.html#topic/co2 opens a research topic
+  key = TP ? "topic" : ["ml", "dft", "exp", "all"].includes(k) ? k : k.startsWith("topic/") ? "topic" : "dft";
+  $("#otherTopics").hidden = !TP; document.querySelector(".others:not(.tlist)").hidden = !!TP;
+  if (key === "topic") {
+    $("#banner").hidden = true;
+    if (!TP) { $("#fieldTitle").textContent = "Loading…"; return; }
+    document.title = `${TP.name} · T-Cat’s Journey`;
+    $("#fieldCap").textContent = "What we work on";
+    $("#fieldTitle").textContent = TP.name;
+    $("#papersTitle").textContent = "All our papers on this topic";
+    $("#fieldImg").src = `assets/topics/${TP.slug}.png?v=1202e`;
+    $("#otherTopics").innerHTML = TLIST.map(t => `<a href="field.html#topic/${t.slug}" class="${t === TP ? "on" : ""}"><img src="assets/topics/${t.slug}.png?v=1202f" alt=""><b>${esc(t.name)}</b></a>`).join("");
+    renderField(); renderList(); scrollTo({ top: 0 }); return;
+  }
   const t = TOPICS.find(x => x.key === key);
   document.title = `${t ? t.name : "All papers"} · T-Cat’s Journey`;
   $("#fieldCap").textContent = t ? "Planet · " + t.name : "Every planet";
@@ -213,8 +266,9 @@ $("#q").addEventListener("input", e => { query = e.target.value.trim(); shown = 
 $("#moreBtn").addEventListener("click", () => { shown += 50; renderList(); });
 addEventListener("hashchange", route);
 loadPeople().then(wireMenus);
+fetch("data/topics.json?v=1202f").then(r => r.json()).then(d => { TLIST = d.topics; route(); }).catch(() => {});
 Promise.all([fetch("data/fields.json").then(r => r.json()), fetch("data/tools.json").then(r => r.json()).catch(() => ({ tools: [] }))])
-  .then(([f, t]) => { FIELDS = f; TOOLS = t.tools; route(); });
+  .then(([f, t]) => { FIELDS = f; TOOLS = t.tools; if (!TP) route(); });
 loadPapers(d => { PAPERS = d.pubs; renderField(); renderList(); });
 route();
 </script>

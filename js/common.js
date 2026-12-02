@@ -14,16 +14,18 @@ const TOPICS = [
 ];
 // Secondary tag only: what the paper is about. Hand-checked per DOI in data/tags.json (tools/tag_papers.py); these rules only cover papers newer than that file.
 const REACTIONS = [
-  { name: "PFAS & carbon capture", re: /PFAS|perfluoro|polyfluoro|amine.CO2/i },
+  { name: "Environmental catalysis", re: /PFAS|perfluoro|polyfluoro|amine.CO2/i },
   { name: "Batteries", re: /batter|Zn metal anode|Zn.ion|zinc.air|lithium|sodium.ion|solid electrolyte/i },
-  { name: "Nitrogen & urea", re: /nitrogen (electro)?reduction|nitrate|nitrite|ammonia|urea|C[–-]N coupling|N ?2|N₂|NOx|amination/i },
+  { name: "Nitrogen cycle", re: /nitrogen (electro)?reduction|nitrate|nitrite|ammonia|urea|C[–-]N coupling|N ?2|N₂|NOx|amination/i },
   { name: "Thermal catalysis", re: /CO oxidation|oxidation of methane|dry reforming|Fischer|water.gas shift|zeolite/i },
-  { name: "Water, O₂ & H₂", re: /oxygen.evolution|oxygen.reduction|water oxidation|water splitting|seawater|hydrogen evolution|hydrogen oxidation|(OER|HER|HOR|ORR)|water electroly|hydrogen peroxide|H2O2|H₂O₂|fuel cell/i },
+  { name: "Water splitting & fuel cells", re: /oxygen.evolution|oxygen.reduction|water oxidation|water splitting|seawater|hydrogen evolution|hydrogen oxidation|(OER|HER|HOR|ORR)|water electroly|hydrogen peroxide|H2O2|H₂O₂|fuel cell/i },
   { name: "CO₂ & CO reduction", re: /CO ?2|CO₂|carbon dioxide|CO-to|CO electro|CO reduction|carbon monoxide|ethylene|acetate|ethanol|propanol|formate|formic|methanation|multi.?carbon|C[–-]C coupling|syngas|carbamate/i },
   { name: "Chemical synthesis", re: /hydrogenation|alcohol|aldehyde|chlorination|furfural|C[–-]H|hydrazine|methanol|glycine/i },
   { name: "Theory & methods", re: /descriptor|volcano|optimization framework|explicit solvent|transition state/i }
 ];
 let TAGS = {};
+// tags that are not research topics: method papers live on the ML / DFT pages, teaching on the PI page
+const NON_TOPIC = new Set(["Theory & methods", "Education"]);
 let OVERRIDE = {};
 const reactionOf = p => { const d = (p.doi || "").toLowerCase(); return d in TAGS ? TAGS[d] : (REACTIONS.find(r => r.re.test(p.t)) || {}).name || ""; };
 const topicOf = p => { const k = OVERRIDE[(p.doi || "").toLowerCase()], i = k ? TOPICS.findIndex(t => t.key === k) : -1; if (i >= 0) return i; return AI_RE.test(p.t) ? 0 : 1; };
@@ -67,7 +69,7 @@ function loadPapers(onData) {
   let got = false;
   const cats = fetch("data/categories.json").then(r => r.json())
     .then(d => { OVERRIDE = Object.fromEntries(Object.entries(d.overrides || {}).map(([k, v]) => [k.toLowerCase(), v])); }).catch(() => {})
-    .then(() => fetch("data/tags.json")).then(r => r.json()).then(d => { TAGS = d.tags || {}; }).catch(() => {});
+    .then(() => fetch("data/tags.json?v=1202f")).then(r => r.json()).then(d => { TAGS = d.tags || {}; }).catch(() => {});
   cats.then(() => fetch("data/publications.json")).then(r => r.json()).then(d => { if (!got) onData(d); }).catch(() => {});
   cats.then(fetchLive).then(d => { got = true; onData(d); }).catch(() => {});
 }

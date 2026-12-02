@@ -1,0 +1,45 @@
+{
+ "_help": "Research topics (what we work on). name must match the tags in data/tags.json; slug is also the planet picture assets/topics/<slug>.png. Order = order shown in menus. \"Theory & methods\" papers appear on the method pages; \"Education\" on the PI page.",
+ "topics": [
+  {
+   "slug": "co2",
+   "name": "CO₂ & CO reduction",
+   "blurb": "Turning CO₂ and CO into fuels and chemicals with renewable electricity. We work out which surface sites and intermediates steer the reaction towards ethylene, ethanol and other multi-carbon products, and use machine learning to search for better copper-based catalysts."
+  },
+  {
+   "slug": "water",
+   "name": "Water splitting & fuel cells",
+   "blurb": "Splitting water into hydrogen and oxygen (HER, OER), and running the reverse in fuel cells (HOR, ORR). Much of this work is on the oxygen evolution reaction in acid, neutral and seawater, where dopants, lattice oxygen and metal oxidation states decide how active and how stable a catalyst is."
+  },
+  {
+   "slug": "thermal",
+   "name": "Thermal catalysis",
+   "blurb": "Catalysis driven by heat: methane reforming and oxidation, biomass upgrading and reactions in zeolites. First-principles calculations explain activity, selectivity and why catalysts die, for example by coking."
+  },
+  {
+   "slug": "synthesis",
+   "name": "Chemical synthesis",
+   "blurb": "Making useful chemicals at an electrode: ethylene to ethylene glycol, alcohols to aldehydes, selective hydrogenation and C–H chlorination. We map the competing pathways to find what controls selectivity."
+  },
+  {
+   "slug": "nitrogen",
+   "name": "Nitrogen cycle",
+   "blurb": "Moving nitrogen between its forms at an electrode: nitrate and NOx to ammonia, nitrogen reduction, ammonia fuel cells, and C–N coupling to make urea. We study how the binding of intermediates and the reaction route decide which product forms."
+  },
+  {
+   "slug": "batteries",
+   "name": "Batteries",
+   "blurb": "Energy storage, mostly aqueous zinc-ion batteries and solid electrolytes. We look at ion transport and at the interfaces on the anode that set charging speed and lifetime."
+  },
+  {
+   "slug": "pfas",
+   "name": "Environmental catalysis",
+   "blurb": "Catalysis for a cleaner environment: how “forever chemicals” (PFAS) break down on catalyst surfaces, and how amines take up CO₂. DFT and machine learning together pick out trends across many materials."
+  },
+  {
+   "slug": "materials",
+   "name": "Materials & interfaces",
+   "blurb": "Materials questions beyond a single reaction: how complex cluster oxides and perovskites are built, how nanocrystals move and change phase under an electron beam, what happens to molecules at the air–water interface, and earlier work on ionic-liquid separations and thermal analysis."
+  }
+ ]
+}

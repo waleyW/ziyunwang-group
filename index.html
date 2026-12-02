@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1202b">
+<link rel="stylesheet" href="css/site.css?v=1202e">
 <style>
 /* Home: the group's planet with three research planets in orbit, then every paper as a galaxy, then the people. Simple; details live on other pages. */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--paper); }
@@ -178,7 +178,7 @@ section.block { padding-block: 56px 20px; }
   <a class="me" href="#home"><img src="assets/shield.png" alt=""><b>T-Cat’s Journey</b></a>
   <nav aria-label="Site">
     <a href="play.html">Home</a>
-    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">Our three fields</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a></div></details>
+    <details class="menu"><summary>Research</summary><div class="drop"><span class="dh">How we work</span><a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a><a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a><a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a><span class="dh">What we work on</span><a href="field.html#topic/co2">CO₂ & CO reduction</a><a href="field.html#topic/water">Water splitting & fuel cells</a><a href="field.html#topic/thermal">Thermal catalysis</a><a href="field.html#topic/synthesis">Chemical synthesis</a><a href="field.html#topic/nitrogen">Nitrogen cycle</a><a href="field.html#topic/batteries">Batteries</a><a href="field.html#topic/pfas">Environmental catalysis</a><a href="field.html#topic/materials">Materials & interfaces</a></div></details>
     <details class="menu"><summary>People</summary><div class="drop"><a href="people.html#ziyun-wang">Ziyun Wang <small>Group leader</small></a><a href="people.html#members">Current members</a><a href="people.html#visitors">Visitors</a><a href="people.html#graduates">Graduated</a><a href="people.html#alumni">Alumni</a><a href="play.html#join">Join us</a></div></details>
     <details class="menu"><summary>Publications</summary><div class="drop"><a href="field.html#all">All papers (search)</a><a href="play.html#papers">Paper galaxy</a><a href="people.html#ziyun-wang">Selected publications</a><a href="https://scholar.google.com/citations?user=icq-mHoAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div></details>
     <a href="play.html#join">Contact</a>
@@ -208,7 +208,7 @@ section.block { padding-block: 56px 20px; }
         <div><b data-count="h">0</b><span>h-index</span></div>
       </div>
       <nav class="quick" aria-label="Quick links">
-        <span class="cap">Or go straight to</span>
+        <span class="cap">How we work · three planets</span>
         <a href="field.html#ml"><i style="background:#D9773F"></i>Machine learning</a>
         <a href="field.html#dft"><i style="background:#3E8EE8"></i>DFT calculation</a>
         <a href="field.html#exp"><i style="background:#2FA57E"></i>Experiment</a>
@@ -234,7 +234,7 @@ section.block { padding-block: 56px 20px; }
 
   <section class="wrap block" id="papers" aria-labelledby="papers-title">
     <div class="orbit" aria-hidden="true"></div>
-    <div class="sec-h"><div class="cap"><span class="no">II</span>Every paper</div><h2 id="papers-title">A galaxy of papers</h2><p>Each sphere is one of our papers: size is citations, colour is the field. Drag to spin it; click a sphere to open the paper.</p></div>
+    <div class="sec-h"><div class="cap"><span class="no">II</span>What we work on</div><h2 id="papers-title">The questions we keep visiting</h2><p>The three planets above are how we work; these little planets are what we work on. Tap one to read about it, or switch to the time tower to see every paper as a sphere.</p></div>
     <div class="page galaxy" id="fieldWrap">
       <canvas id="field" aria-label="3D map of the group's papers"></canvas>
       <div class="big-year" id="bigYear" aria-hidden="true"></div>
@@ -242,7 +242,7 @@ section.block { padding-block: 56px 20px; }
       <div class="g-alt" id="gAlt" hidden></div>
       <div class="g-over t"><div class="legend" id="legend"></div><button class="sbtn" id="replay">Replay the years</button></div>
       <div class="g-over b"><div class="seg" id="modes" role="group" aria-label="Arrange papers">
-        <button class="sbtn" data-m="tower" aria-pressed="true">Time tower</button><button class="sbtn" data-m="topics" aria-pressed="false">By topic</button><button class="sbtn" data-m="impact" aria-pressed="false">Most cited</button></div>
+        <button class="sbtn" data-m="topics" aria-pressed="true">By topic</button><button class="sbtn" data-m="tower" aria-pressed="false">Time tower</button><button class="sbtn" data-m="impact" aria-pressed="false">Most cited</button></div>
         <span class="mono" id="syncText" style="background:rgba(251,246,233,.85);border-radius:4px;padding:2px 8px">Loading…</span></div>
     </div>
     <div class="after"><span class="mono">Papers from OpenAlex, matched by ORCID and refreshed automatically</span><a class="sbtn" href="field.html#all">Read the full list →</a></div>
@@ -284,7 +284,7 @@ section.block { padding-block: 56px 20px; }
 const Galaxy = (() => {
   const cv = $("#field"), ctx = cv.getContext("2d"), wrap = $("#fieldWrap"), scan = $("#scan"), balls = TOPICS.map(t => ball(t.color));
   const cam = { yaw: .7, pitch: .38, d: 3.4, s: 1, cx: 0, cy: 0, touched: 0, lastDrag: 0 };
-  let W = 0, H = 0, nodes = [], mode = "tower", topic = null, guides = null, mouse = { x: -1e4, y: -1e4 }, hover = null, pinned = null, play = null, visible = true, running = false;
+  let W = 0, H = 0, nodes = [], mode = "topics", topic = null, guides = null, mouse = { x: -1e4, y: -1e4 }, hover = null, pinned = null, play = null, visible = true, running = false;
   const isDragging = dragRotate(cv, cam);
   function setData(pubs) {
     const old = new Map(nodes.map(n => [n.p.t, n]));
@@ -389,21 +389,21 @@ const Galaxy = (() => {
     wrap.classList.toggle("flat", !!flat); alt.hidden = !flat; if (!flat) return;
     if (mode === "topics") {
       // the journey through our topics: one little planet per topic, in the order we first landed on it
-      const rows = [...new Set(nodes.map(n => reactionOf(n.p)).filter(Boolean))].map(name => {
+      const rows = [...new Set(nodes.map(n => reactionOf(n.p)).filter(r => r && !NON_TOPIC.has(r)))].map(name => {
         const own = nodes.filter(n => reactionOf(n.p) === name), lead = TOPICS.map((_, i) => own.filter(n => n.topic === i).length);
         const byY = {}; own.forEach(n => byY[n.p.y] = (byY[n.p.y] || 0) + 1);
         return { name, n: own.length, first: Math.min(...own.map(n => n.p.y)), peak: +Object.entries(byY).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0], f: lead.indexOf(Math.max(...lead)) };
-      }).sort((a, b) => a.first - b.first || b.n - a.n), mx = Math.max(...rows.map(r => r.n));
+      }).sort((a, b) => (a.name === "Materials & interfaces") - (b.name === "Materials & interfaces") || a.first - b.first || b.n - a.n), mx = Math.max(...rows.map(r => r.n));
       const narrow = alt.clientWidth < 600, N = rows.length, VW = narrow ? 360 : 1000, VH = narrow ? 150 * N + 40 : 430;
       const pos = rows.map((r, k) => narrow ? [k % 2 ? 250 : 110, 70 + k * 150] : [70 + k * (860 / Math.max(1, N - 1)), k % 2 ? 300 : 130]);
       const path = pos.map(([x, y], k) => k ? `C${(pos[k - 1][0] + x) / 2 + (narrow ? 0 : 0)},${narrow ? pos[k - 1][1] + 75 : pos[k - 1][1]} ${(pos[k - 1][0] + x) / 2},${narrow ? y - 75 : y} ${x},${y}` : `M${x},${y}`).join(" ");
       // little planets rendered in Blender with the same materials as the home planet (assets/topics/*.png)
-      const PIMG = { "Theory & methods": "theory", "Thermal catalysis": "thermal", "Water, O₂ & H₂": "water", "CO₂ & CO reduction": "co2", "Chemical synthesis": "synthesis", "Nitrogen & urea": "nitrogen", "PFAS & carbon capture": "pfas", "Batteries": "batteries", "Education": "education" };
+      const PIMG = { "Thermal catalysis": "thermal", "Water splitting & fuel cells": "water", "CO₂ & CO reduction": "co2", "Chemical synthesis": "synthesis", "Nitrogen cycle": "nitrogen", "Environmental catalysis": "pfas", "Batteries": "batteries", "Materials & interfaces": "materials" }, PSLUG = PIMG;
       const planet = (r, [x, y], k) => {
         const R = 18 + 28 * Math.sqrt(r.n / mx), D = R * 3.3, img = PIMG[r.name] || "co2";
-        return `<a href="field.html#all?q=${encodeURIComponent(r.name)}" class="pl" style="--d:${(k * .12).toFixed(2)}s"><title>${esc(r.name)}: ${r.n} papers</title>
+        return `<a href="${PSLUG[r.name] ? `field.html#topic/${PSLUG[r.name]}` : `field.html#all?q=${encodeURIComponent(r.name)}`}" class="pl" style="--d:${(k * .12).toFixed(2)}s"><title>${esc(r.name)}: ${r.n} papers</title>
           <ellipse cx="${x}" cy="${y + R + 4}" rx="${R * .75}" ry="${R * .16}" fill="rgba(43,53,80,.10)"/>
-          <g class="body"><image href="assets/topics/${img}.png?v=1202e" x="${x - D / 2}" y="${y - D * .63}" width="${D}" height="${D}"/></g>
+          <g class="body"><image href="assets/topics/${img}.png?v=1202f" x="${x - D / 2}" y="${y - D * .63}" width="${D}" height="${D}"/></g>
           <text x="${x}" y="${y + R + 26}" class="nm">${esc(r.name)}</text>
           <text x="${x}" y="${y + R + 42}" class="mt">${r.n} papers · since ${r.first}</text></a>`;
       };
@@ -411,7 +411,7 @@ const Galaxy = (() => {
       alt.innerHTML = `<svg class="g-journey" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Our research topics as little planets along the journey, in the order we started them">
         ${stars}<path d="${path}" fill="none" stroke="rgba(43,53,80,.35)" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>
         ${rows.map((r, k) => planet(r, pos[k], k)).join("")}</svg>
-        <p class="g-note">Each little planet is a research topic, sized by its papers, in the order we first landed on it. Tap one to read its papers.</p>`;
+        <p class="g-note">Each little planet is a research topic, sized by its papers, in the order we first landed on it. Tap one to read about it.</p>`;
     } else {
       const top = [...nodes].sort((a, b) => b.p.c - a.p.c).slice(0, 8), mx = top[0].p.c || 1;
       alt.innerHTML = `<ol class="g-top">${top.map(n => `<li><a href="https://doi.org/${esc(n.p.doi)}" target="_blank" rel="noopener"><span class="t">${esc(n.p.t)}</span><span class="n">${fmt(n.p.c)}</span><span class="bar"><i style="width:${(100 * n.p.c / mx).toFixed(1)}%;background:${TOPICS[n.topic].color}"></i></span><span class="m">${esc(SHORT_J[n.p.j] || n.p.j)} · ${n.p.y} · ${esc(TOPICS[n.topic].name)}</span></a></li>`).join("")}</ol>`;
@@ -563,13 +563,11 @@ loadModel(["assets/fields.glb", "assets/fields.glb.wasm"], g => {
     const f = FIELDS.find(x => x.key === r.userData.field), i = FIELDS.indexOf(f), holder = new THREE.Group();
     r.position.set(0, 0, 0); holder.add(r); orbitPlane.add(holder);
     const a = document.createElement("a"); a.className = "plabel"; a.href = `field.html#${f.key}`;
-    a.innerHTML = `<b><i style="background:${f.color}"></i>${f.name}</b><span>open this planet →</span>`; labelBox.append(a);
+    a.innerHTML = `<b><i style="background:${f.color}"></i>${f.name}</b><span>visit →</span>`; labelBox.append(a);
     fields.push({ ...f, holder, planet: r, label: a, phase: i * Math.PI * 2 / 3 + .6 });
   });
-  window.addEventListener("papers", e => fields.forEach(f => {   // counts arrive with the paper data
-    const pubs = e.detail.pubs, n = pubs.filter(p => typeof topicOf === "function" && TOPICS[topicOf(p)].key === f.key).length;
-    f.label.querySelector("span").textContent = f.key === "exp" && !n ? "→" : `${n} papers →`;
-  }));
+  // no paper counts on the three method planets: they are ways of working, not a league table
+
   if (window.DATA_READY) window.dispatchEvent(new CustomEvent("papers", { detail: window.DATA_READY }));
   kick();
 });
