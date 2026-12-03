@@ -62,20 +62,6 @@ section.block { padding-block: 56px 20px; }
 .pi-links a { font-size: .86rem; padding: 2px 8px; white-space: nowrap; justify-content: center; }
 @media (max-width: 560px) { .pi-fig { width: 68px; height: 68px; } .pi-name { font-size: 1.25rem; } }
 .quick i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.song-dock { position: absolute; z-index: 3; top: 15%; right: max(20px, 8%); }
-.song-btn { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; }
-.song-btn svg { display: block; width: 78px; height: auto; overflow: visible; }
-.song-tag { display: block; margin-top: 2px; text-align: center; font: italic 600 1rem/1 var(--display); color: var(--muted); transition: color .3s; }
-.song-btn:hover .song-tag, .song-btn[aria-pressed="true"] .song-tag { color: var(--ink); }
-.song-btn .notes { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--bounce); }
-.song-btn:hover .notes { transform: translateY(-2px); }
-.song-btn[aria-pressed="true"] .notes { animation: sway 1.6s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(-7deg); } }
-@media (max-width: 760px) { .song-dock { top: 12px; right: 14px; } .song-btn svg { width: 58px; } .song-tag { font-size: .9rem; } }
-.song-line { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; width: max-content; white-space: nowrap; max-width: none; padding: 6px 14px; border-radius: 999px; background: rgba(251,246,233,.9); border: 1px solid var(--line); font: italic 500 1.02rem/1.3 var(--display); color: var(--ink); text-align: right; opacity: 0; transition: opacity .35s; pointer-events: none; }
-.song-line.on { opacity: 1; }
-.song-line:empty { display: none; }
-@media (prefers-reduced-motion: reduce) { .song-btn[aria-pressed="true"] .notes { animation: none; } .song-line { transition: none; } }
 .hint3d { position: absolute; right: max(16px, calc((100vw - 1140px) / 2)); bottom: 20px; z-index: 2; color: var(--muted); }
 @media (max-width: 760px) {
   .hero { height: auto; overflow: visible; display: grid; }
@@ -83,7 +69,6 @@ section.block { padding-block: 56px 20px; }
   .hero p { display: none; }
   .system { position: relative; height: 66svh; min-height: 420px; }
   .hint3d { display: none; }
-  .song-line { font-size: .88rem; padding: 5px 12px; }
 }
 
 /* galaxy */
@@ -204,6 +189,7 @@ section.block { padding-block: 56px 20px; }
   <section class="hero" id="home" aria-labelledby="title">
     <div class="system" id="system">
       <svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="moon"><circle cx="1240" cy="130" r="34" fill="#f3d58a"/><circle cx="1258" cy="116" r="31" fill="#f4ead3"/></g>
         <g fill="#d9b25e"><path class="tw" style="--t:0s" d="M620,83 L622.1,87.9 L627,90 L622.1,92.1 L620,97 L617.9,92.1 L613,90 L617.9,87.9Z"/><path class="tw" style="--t:1.3s" d="M900,55 L901.5,58.5 L905,60 L901.5,61.5 L900,65 L898.5,61.5 L895,60 L898.5,58.5Z"/><path class="tw" style="--t:2.1s" d="M1180,204 L1181.8,208.2 L1186,210 L1181.8,211.8 L1180,216 L1178.2,211.8 L1174,210 L1178.2,208.2Z"/><path class="tw" style="--t:0.7s" d="M760,515 L761.5,518.5 L765,520 L761.5,521.5 L760,525 L758.5,521.5 L755,520 L758.5,518.5Z"/><path class="tw" style="--t:1.7s" d="M1290,463 L1292.1,467.9 L1297,470 L1292.1,472.1 L1290,477 L1287.9,472.1 L1283,470 L1287.9,467.9Z"/><path class="tw" style="--t:2.6s" d="M560,326 L561.2,328.8 L564,330 L561.2,331.2 L560,334 L558.8,331.2 L556,330 L558.8,328.8Z"/><path class="tw" style="--t:0.4s" d="M1050,635 L1051.5,638.5 L1055,640 L1051.5,641.5 L1050,645 L1048.5,641.5 L1045,640 L1048.5,638.5Z"/><path class="tw" style="--t:3.1s" d="M1350,116 L1351.2,118.8 L1354,120 L1351.2,121.2 L1350,124 L1348.8,121.2 L1346,120 L1348.8,118.8Z"/></g>
       </svg>
       <i class="shoot" aria-hidden="true"></i>
@@ -211,11 +197,6 @@ section.block { padding-block: 56px 20px; }
       <canvas id="sys" aria-label="The group's planet with three research planets in orbit. Tap a planet to open that field; tap a person to open their page."></canvas>
       <div id="labels"></div>
       <div class="who" id="who" hidden></div>
-      <div class="song-dock" id="songDock">
-        <div class="song-line" id="songLine" aria-live="polite"></div>
-        <button class="song-btn" id="songBtn" type="button" aria-pressed="false" title="Our group song: Pull Up a Chair (made with Suno)" aria-label="Play our group song, Pull Up a Chair"><svg viewBox="0 0 84 80" aria-hidden="true"><circle cx="34" cy="45" r="34" fill="#f3d58a"/><circle cx="52" cy="31" r="31" fill="#f4ead3"/><g class="notes" fill="#d9a441"><path transform="translate(33.5 11.5)" d="M14 30 a4.2 3.2 0 1 1 -1.6 -2.6 V10 l14 -4 v18.5 a4.2 3.2 0 1 1 -1.6 -2.6 V11.2 l-10.8 3.1z"/></g></svg><span class="song-tag">song</span></button>
-        <audio id="songAudio" preload="none" src="assets/song/pull-up-a-chair-coffee.mp3"></audio>
-      </div>
     </div>
     <div class="intro">
       <div class="cap"><span class="no">I</span>Theoretical Catalysis Group</div>
@@ -475,33 +456,6 @@ const Galaxy = (() => {
   $("#replay").addEventListener("click", () => Galaxy.replay());
 })();
 
-
-/* ---------- group song: a small note; while it plays, the line being sung appears beside it ---------- */
-(function songDock() {
-  // start times (s) of each line, aligned to assets/song/pull-up-a-chair-coffee.mp3
-  const L = [[0, "组会开始，PPT 投一下！"], [3.1, "One, two, three, four!"],
-    [6.1, "Monday morning, coffee in my hand,"], [9.6, "老师说，这个很简单。"], [13.7, "Last week it looked just fine to me,"], [17.9, "第一千步，铜还在转。"],
-    [20.8, "进度怎么样？"], [21.6, "在想了，老师！在想了！"], [23.9, "数据呢？图呢？"], [25.3, "有图！下一页！"],
-    [28.4, "来来来，往里坐一点，"], [31.9, "Pull up a chair, we saved you a seat."], [35.9, "谁的鼠标？帮我翻一页。"], [40.2, "翻多了！再回来一页！"],
-    [44.3, "I sent the plot, he took a look,"], [46.7, "他说 Interesting，我说 thank you。"], [49.8, "他点开文件夹，问哪个是终稿，"], [52.5, "您往下翻，还有十九个。"],
-    [55.7, "叫什么名字？"], [56.7, "终稿！终稿改九！"], [59.8, "审稿人二号说？"], [61.4, "Not convinced！再加个对照！"],
-    [63.5, "来来来，往里坐一点，"], [66.7, "Pull up a chair, we saved you a seat."], [70.8, "谁的鼠标？帮我翻一页。"], [75.1, "翻多了！再回来一页！"],
-    [78.4, "If you’re back in town, come say hi."], [82.5, "路过这层，进来坐一会儿。"], [87.6, "中午要是没约人，"], [91.5, "一起喝杯咖啡。"], [95.5, ""],
-    [96.4, "来来来，往里坐一点，"], [99.6, "Pull up a chair, we saved you a seat."], [102.9, "谁的鼠标？帮我翻一页。"], [107.9, "翻多了！再回来一页！"],
-    [111, "下周组会谁讲？"], [112.9, "在想了，老师！"], [115.8, "行，那就你。"]];
-  const btn = $("#songBtn"), au = $("#songAudio"), line = $("#songLine");
-  let cur = -1;
-  const show = k => {
-    if (k === cur) return; cur = k;
-    line.classList.remove("on");
-    setTimeout(() => { line.textContent = k >= 0 ? L[k][1] : ""; if (k >= 0 && L[k][1]) line.classList.add("on"); }, 180);
-  };
-  btn.addEventListener("click", () => { if (au.paused) au.play(); else au.pause(); });
-  au.addEventListener("play", () => btn.setAttribute("aria-pressed", "true"));
-  au.addEventListener("pause", () => { btn.setAttribute("aria-pressed", "false"); show(-1); });
-  au.addEventListener("ended", () => { au.currentTime = 0; });
-  au.addEventListener("timeupdate", () => { let k = -1; for (let i = 0; i < L.length; i++) if (au.currentTime >= L[i][0]) k = i; show(k); });
-})();
 
 /* ---------- people ---------- */
 let PEOPLE = [];
