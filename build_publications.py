@@ -7,6 +7,8 @@ Run nightly, e.g. from a GitHub Action or cron:
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -27,10 +29,23 @@ AI_RE = re.compile(
 )
 
 
-def get(url):
+def get(url, tries=6):
+    """GET JSON; on 429 / 5xx / network hiccups wait and retry (OpenAlex rate-limits now and then)."""
     req = urllib.request.Request(url, headers={"User-Agent": f"tcg-website (mailto:ziyun.wang@auckland.ac.nz)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500 or k == tries - 1:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 15 * 2 ** k
+        except (urllib.error.URLError, TimeoutError):
+            if k == tries - 1:
+                raise
+            wait = 15 * 2 ** k
+        print(f"retry in {min(wait, 300)} s: {url[:80]}", file=sys.stderr)
+        time.sleep(min(wait, 300))
 
 
 def compact(w):
